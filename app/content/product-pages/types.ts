@@ -9,7 +9,10 @@ export type DrawingKind =
   | "matchplate-pins"
   | "closing-pins"
   | "conveyor-belts"
-  | "conveyor-rollers";
+  | "conveyor-rollers"
+  | "sand-hoppers"
+  | "sand-plant-structures"
+  | "knockout-machine";
 
 /** A headline whose last words take the accent colour. Each entry of `lines` starts a new line. */
 export interface Headline {
@@ -20,10 +23,15 @@ export interface Headline {
 export interface ProductCategory {
   slug: string;
   label: string;
+  /** Put before a page's number in its drawing number, as "Drg. BP-S01". */
+  drawingPrefix: string;
+  /** The heading over a page's related products. */
+  relatedTitle: Headline;
 }
 
-/** A product listed as related that has no page of its own yet. */
-export interface OtherProduct {
+/** What the card of a related product shows. */
+export interface RelatedCard {
+  key: string;
   name: string;
   label: string;
   excerpt: string;
@@ -34,7 +42,7 @@ export interface OtherProduct {
 export interface ProductPage {
   slug: string;
   category: ProductCategory;
-  /** Position in the series of product pages, as "01". */
+  /** Position in its category's series of product pages, as "01". */
   number: string;
   /** As sent with a quote request. */
   name: string;
@@ -87,6 +95,6 @@ export interface ProductPage {
   faqs: Array<{ question: string; answer: string }>;
   /** What the quote form asks for besides name, company and phone. A wide field takes a whole row. */
   quoteFields: Array<{ name: string; label: string; placeholder: string; wide?: boolean }>;
-  /** Slugs of other product pages, or products without a page. */
-  related: Array<string | OtherProduct>;
+  /** Slugs of other product pages, in either category. */
+  related: string[];
 }

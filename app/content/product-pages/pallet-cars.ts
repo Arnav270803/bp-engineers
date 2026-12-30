@@ -1,5 +1,5 @@
 // From the "Pallet Cars" sheet of the product page workbook.
-import { castingEquipment, conveyorBelts, conveyorRollers } from "./shared";
+import { castingEquipment } from "./shared";
 import type { ProductPage } from "./types";
 
 export const palletCars: ProductPage = {
@@ -95,5 +95,5 @@ export const palletCars: ProductPage = {
     { name: "load", label: "Load", placeholder: "e.g. 2,000 kg per car" },
     { name: "quantity", label: "Quantity", placeholder: "e.g. 20 cars" },
   ],
-  related: [conveyorBelts, conveyorRollers, "moulding-boxes"],
+  related: ["conveyor-belt-systems", "conveyor-rollers", "moulding-boxes"],
 };

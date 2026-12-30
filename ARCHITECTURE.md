@@ -1,8 +1,8 @@
 # B.P. Engineers website: architecture
 
-Last updated: 2026-11-03
+Last updated: 2026-12-30
 
-This document describes how the B.P. Engineers website (bpfoundry.in) is built as a React application. The site was rebuilt from an earlier static site in plain HTML, CSS and JavaScript, matching its appearance and behaviour. The owner subsequently approved the animated foundry-pour browser-tab icon described below, five product pages with a design of their own (see [Product pages](#product-pages)) and a new design for the home page, which on 2026-11-03 was carried to every other page (see [Design](#design)).
+This document describes how the B.P. Engineers website (bpfoundry.in) is built as a React application. The site was rebuilt from an earlier static site in plain HTML, CSS and JavaScript, matching its appearance and behaviour. The owner subsequently approved the animated foundry-pour browser-tab icon described below, product pages with a design of their own (see [Product pages](#product-pages)), five for casting equipment and, from 2026-12-30, five for sand handling equipment, and a new design for the home page, which on 2026-11-03 was carried to every other page (see [Design](#design)). Since 2026-12-30 every page also tells search engines and AI assistants plainly who the company is and what it makes (see [Search engines and AI assistants](#search-engines-and-ai-assistants)).
 
 ## Goals
 
@@ -46,12 +46,15 @@ app/
                           the pieces that belong to one page
     product-page/         the pieces of the product pages, which share one design
   content/                text and lists as typed data, articles
-    product-pages/        one file per product page, from the product page workbook
-  lib/                    form requests, form memory, page-change handling, page frame
+    product-pages/        one file per product page, from the product page workbooks
+    company-profile.ts    how the company is described to search engines and AI assistants
+  lib/                    form requests, form memory, page-change handling, page frame,
+                          seo.ts (meta tags, structured data), llms.ts (robots, sitemap, llms files)
   assets/home/            the home page film and photos, some still placeholders
   assets/pages/           the owner's photos and film stills used on other pages
   app.css                 base rules, theme, Tailwind entry
-public/                   files copied into the build as they are, including .htaccess
+public/                   files copied into the build as they are: .htaccess, the favicons,
+                          logo.png (512px, for structured data), og-image.png (1200×630, for shared links)
 scripts/preview.mjs       serves the production build locally
 .github/workflows/        deploy.yml: builds on every push to main and publishes the deploy branch
 ```
@@ -65,12 +68,13 @@ A piece of UI used by one page stays in that page's folder. It moves into `compo
 | `/` | `routes/home.tsx` | `index.html` |
 | `/about` | `routes/about.tsx` | `about.html` |
 | `/products` | `routes/products.tsx` | `products.html` |
-| `/products/casting-equipment/<product>` | `routes/product-page.tsx` (`/products/:category/:slug`) | None: new pages, see [Product pages](#product-pages) |
+| `/products/casting-equipment/<product>`, `/products/sand-handling-equipment/<product>` | `routes/product-page.tsx` (`/products/:category/:slug`) | None: new pages, see [Product pages](#product-pages) |
 | `/gallery` | `routes/gallery.tsx` | `gallery.html` |
 | `/blog` | `routes/blog.tsx` | `blog.html` |
 | `/blog/moulding-box-guide` | `routes/blog-article.tsx` (`/blog/:slug`) | `blog-moulding-box-guide.html` |
 | `/contact` | `routes/contact.tsx` | `contact.html` |
 | `/quote` | `routes/quote.tsx` | `quote.html` |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt` | `routes/robots-txt.ts` and the like | None: files for crawlers, written at build time (see [Search engines and AI assistants](#search-engines-and-ai-assistants)) |
 
 The old `.html` addresses are redirected to the new ones with a 301 by `public/.htaccess` (see [Build and deploy](#build-and-deploy)).
 
@@ -135,19 +139,24 @@ React Router's own scroll restoration is not used. It animated the jump to the t
 
 ## Product pages
 
-Five product pages, one per product in the product page workbook: Moulding Boxes, Pallet Cars, Bushes, Matchplate & Moulding Pins and Closing Pins, at `/products/casting-equipment/<product>`. They are new pages, not part of the original, and the owner approved a design of their own for them: an editorial layout on warm paper, with dark ink, one rust accent and serif type. The rest of the site has the site's design (see [Design](#design)).
+Ten product pages in two categories, one per product in the two product page workbooks:
 
-**Reaching them.** On the products page, the Moulding Boxes card and four new Casting Equipment cards (05 to 08) lead to the pages: the title link of such a card is stretched over the whole card, and its "Request a quote" link is raised above it so that it still goes to `/quote`. The home page's Moulding Boxes links lead to its page too. The pages link to each other through their related products and their footer. Back returns to the products page where it was left.
+- Casting equipment, at `/products/casting-equipment/<product>`: Moulding Boxes, Pallet Cars, Bushes, Matchplate & Moulding Pins and Closing Pins.
+- Sand handling, at `/products/sand-handling-equipment/<product>`: Conveyor Belt Systems, Conveyor Rollers, Sand Hoppers & Bins, Sand Plant Structures and Vibratory Knockout Machine. Added on 2026-12-30.
+
+They are new pages, not part of the original, and the owner approved a design of their own for them: an editorial layout on warm paper, with dark ink, one rust accent and serif type. The rest of the site has the site's design (see [Design](#design)).
+
+**Reaching them.** On the products page, the Moulding Boxes card, four new Casting Equipment cards (05 to 08), the four Sand Handling cards and a new fifth one for the knockout machine lead to the pages: the title link of such a card is stretched over the whole card, and its "Request a quote" link is raised above it so that it still goes to `/quote`. The home page's Moulding Boxes, Conveyor systems and Conveyor rollers links lead to their pages too. The pages link to each other through their related products, which can be in either category, and their footer, which lists the pages of the page's own category. Back returns to the products page where it was left.
 
 **Their own frame.** A product page has no nav bar: its header is the logo alone, leading to the home page, and it has a footer of its own. The route exports a `handle` with `ownFrame` (`lib/frame.ts`), and `root.tsx` then leaves out the site's header, footer and WhatsApp button; the page draws its own, and reuses `WhatsAppButton`. An address that names no product keeps the site's frame and shows "page not found".
 
-**Content.** Each page is a typed data file in `content/product-pages/`, written from its sheet of the workbook. Obvious typos were corrected and the workbook's editing notes left out. Words shared by all pages are in `shared.ts`. `keepTogether` (in `keep-together.ts`) stops a line from breaking inside "0.1 mm", a range such as "45–60" or "B.P. Engineers". A page leaves out a chapter its sheet has nothing for, such as "Where they're used" for the pins, and the contents list and chapter numbers follow. Adding a product means adding a file and listing it in `index.ts`; `react-router.config.ts` reads the list to pre-render the pages, so `index.ts` and the files it imports use no `~/` imports.
+**Content.** Each page is a typed data file in `content/product-pages/`, written from its sheet of the workbook. Obvious typos were corrected and the workbook's editing notes left out. Words shared by all pages are in `shared.ts`. `keepTogether` (in `keep-together.ts`) stops a line from breaking inside "0.1 mm", a range such as "45–60" or "B.P. Engineers". A page leaves out a chapter its sheet has nothing for, such as "Where they're used" for the pins, and the contents list and chapter numbers follow. A page is numbered within its category ("03 / 05"); its category (`shared.ts`) also gives the letter before the number in its drawing number ("Drg. BP-S03" for sand handling) and the heading over its related products. A related product from the other category is labelled with that category's name. Adding a product means adding a file and listing it in `index.ts`; adding a category means adding it to `shared.ts` and to `productPageCategories` in `index.ts`, and its folder to the redirect in `public/.htaccess`. `react-router.config.ts` reads the list to pre-render the pages, so `index.ts` and the files it imports use no `~/` imports.
 
 **Design.**
 
 - The theme values are prefixed `editorial-` (see [Styling](#styling)). Sizes reach their full value at a 1440px window and shrink with it; below 900px the layout is one column.
 - The fonts are Gelasio, Arimo and Archivo Black from Google Fonts, loaded for every page by `root.tsx` (`site.fontsUrl`); Archivo Black is used by these pages only. Gelasio and Arimo have the measurements of Georgia and Arial, so the layout does not move while they load.
-- There are no product photos yet, so the large figure at the top shows the product's line drawing (`ProductDrawing`). Setting `hero.image` in a page's file replaces it with a photo.
+- There are no product photos yet, so the large figure at the top shows the product's line drawing (`ProductDrawing`). Each product has its own drawing; the hopper, platform structure and knockout deck were added with the sand handling pages. Setting `hero.image` in a page's file replaces it with a photo.
 - The contents list and the round quote link stay in view beside the text, and the list marks the chapter being read. Their links scroll without adding a history entry. A `#` entry made by the browser carries no router state, so `lib/navigation.ts` files it under the same key as the first page of the visit, and Back would put that page at the wrong position; it would also have to step back through each `#` before leaving the page.
 - No animation was added. Scrolling to a chapter is smooth, as `scroll-behavior: smooth` already makes every `#` link on the site.
 
@@ -194,7 +203,7 @@ The home page is the source of the site's design (see [Design](#design)) and rep
 
 **Sections**, in order: the hero with the factory film; "Strength in every detail" with the four products as links; the equipment, as four photo cards; the workshop and three figures; the four steps from brief to build; custom manufacturing, with a drawing of a moulding box; the industries; the featured guide; the closing call to get a quote; the footer.
 
-**Content.** All text is in `content/home.ts`. It follows the wording of the approved design and says what the original home page said: the products, Mubarikpur in Punjab, since 1990, custom and OEM work, supply across India. The Moulding Boxes card and list entry lead to the Moulding Boxes product page; the other products and the industries lead to `/products`, and the featured guide to the moulding box article. The original page's ticker, strength cards and industry cards are gone with it.
+**Content.** All text is in `content/home.ts`. It follows the wording of the approved design and says what the original home page said: the products, Mubarikpur in Punjab, since 1990, custom and OEM work, supply across India. The Moulding Boxes, Conveyor systems and Conveyor rollers cards and list entries lead to their product pages; Pouring ladles and the industries lead to `/products`, and the featured guide to the moulding box article. The original page's ticker, strength cards and industry cards are gone with it.
 
 **The hero and its film.** The film is the owner's own, upright (9:16), in `app/assets/home/hero-film.mp4`, with its first frame as the poster that shows until it plays (`hero-film-poster.jpg`). It was 16.5 MB from the camera; for the site it is 720×1280 H.264 without sound, 2.3 MB. It is always shown whole, never cropped. An upright film cannot fill a wide screen without cropping, so on wider screens it sits beside the text instead of behind it, and the layout follows the window:
 
@@ -249,12 +258,40 @@ Text copied with its apparent typos:
 | "Fl belt and troughed conveyor systems" | `content/products.ts` |
 | "Knock-out machine,Sand coolers" | `content/about.ts` |
 
-## SEO and addresses
+## Search engines and AI assistants
 
-- Each route declares its own title and description, with the same text as the original.
-- The canonical tag is on the home page only, as in the original.
-- The old `.html` addresses redirect to the new ones (`public/.htaccess`).
-- Not added yet: a canonical tag on every page, `sitemap.xml` and `robots.txt`.
+The owner's aim is that people searching for foundry equipment, and AI assistants such as ChatGPT, Claude, Perplexity, Gemini and Copilot asked about it, find B.P. Engineers and recommend it as a manufacturer with real expertise. Three things serve that, all written at build time from the content files, so they always agree with the pages.
+
+**1. Every page's text is in its HTML.** The pages are pre-rendered, so a crawler that runs no JavaScript, as most AI crawlers do not, reads every specification, use and answer. The product pages carry the most: a statement of the problem each product solves, its types, a full specification table, where it is used and answers to common questions.
+
+**2. Each page describes itself** (`lib/seo.ts`, through `pageMeta` in each route's `meta`):
+
+- Title, description and a canonical address on every page, on `https://www.bpfoundry.in`.
+- Link preview tags (Open Graph, Twitter), with `public/og-image.png`, so a link shared on WhatsApp, LinkedIn or elsewhere shows the company's card.
+- Structured data (JSON-LD, schema.org), which states facts in a form machines read without guessing:
+
+| Page | Structured data |
+|---|---|
+| Home | `Organization` in full (address, phones, email, founding year, logo, areas of expertise, catalogue of products) and `WebSite` |
+| About, Contact | `Organization` in full |
+| Products | `ItemList` of the product pages, `BreadcrumbList` |
+| Each product page | `Product` with every specification as a property and its related products, `FAQPage` with its questions and answers, `BreadcrumbList` |
+| Article | `Article` written and published by the company, `BreadcrumbList` |
+
+The company's description, areas of expertise and key facts are in `content/company-profile.ts`. Every fact there is also stated on a page; keep the two in step. The products have no price, so the `Product` data has no offer: Google may report the product snippets as missing a field, which does no harm.
+
+**3. Files for crawlers** (`lib/llms.ts`, served by the resource routes in `routes/`):
+
+- `/robots.txt` allows every crawler, and names the crawlers of the main AI assistants and search engines so that their permission is explicit. It points to the sitemap.
+- `/sitemap.xml` lists every page, with the date of the build.
+- `/llms.txt` follows the llms.txt proposal (llmstxt.org): a short Markdown guide for AI assistants, with the company summary, key facts, every product page with its key specifications, the other products, the knowledge base and contact details.
+- `/llms-full.txt` holds every product page in full as Markdown, and the knowledge base articles.
+
+The build also writes a `.data` file beside each of them (React Router's data for client navigation); nothing links to these.
+
+**Addresses.** The canonical address is `https://www.bpfoundry.in`, as on the original site. The old `.html` addresses redirect to the new ones (`public/.htaccess`), and the category folders `/products/casting-equipment` and `/products/sand-handling-equipment` redirect to `/products`. `.htaccess` also serves text files as UTF-8.
+
+**What only the owner can do** is listed under [Open items](#open-items): submitting the sitemap to Google Search Console and Bing Webmaster Tools, a Google Business Profile, and listings elsewhere that link back to the site.
 
 ## Browser-tab icon
 
@@ -284,6 +321,7 @@ Since the product pages, the products page differs from the original on purpose:
 The redesign of the other pages on 2026-11-03 was checked this way:
 
 - The five product pages are identical pixel for pixel to the build before, at 1440 and 390px.
+- On 2026-12-30 the five sand handling pages were added. They were checked by building the site and looking at them at 1440 and 390px, and by reading the pre-rendered HTML, the structured data and the files for crawlers. The casting equipment pages changed in three places only: the related products of Pallet Cars now lead to the conveyor pages, the footer heads its product list with the category's name, and the page carries the new tags and structured data.
 - Every page renders at 1440 and 390px with no error, no sideways scroll and no broken image.
 - The menu opens and closes on every page and marks the current one; the product tabs switch; a product card opens its page and Back returns to the same place; the card's quote link still goes to `/quote`.
 - The contact and quote forms keep the same fields and the same sending code, and refuse to send when empty. No form was sent to the live script.
@@ -332,3 +370,9 @@ So every push to `main` that passes the checks goes live within a few minutes. I
 6. **The "page not found" screen** is `__spa-fallback.html`, served for unknown addresses. React reports a hydration mismatch on it (error 418) and draws the page in the browser instead; the visitor sees the right page. It was so before the redesign.
 7. **Drawing uploads:** the product page form asks for drawings by WhatsApp or email. Uploading them needs the Google Apps Script to accept files.
 8. **Workbook questions:** bush hardness is 58–62 HRC in the Bushes specifications but 58–60 HRC in its FAQ and on the Moulding Boxes page; the pallet car bearing make "NGC" may mean NBC. The pages show both as written.
+9. **Sand handling workbook questions** (decided as follows until the owner says otherwise):
+   - Conveyor rollers: the intro and description gave 63 to 219 mm in standard and heavy-duty grades, the specifications 50 to 150 mm as standard, other diameters to drawing, heavy duty. The page and the products page card follow the specifications for the diameters; the grade is shown as written in each place. The specifications list the tube as MS only, but four other confirmed entries offer MS or GI, so the page says MS or GI.
+   - Sand plant structures: the text and FAQ offer painted or galvanized steel; the specifications say spray painted. Shown as written.
+   - Conveyor belts: the lead time is 30–45 days in the specifications and "typically 30 days" in the FAQ. Shown as written. The products page card still says "adjustable speed drives", from the original site; the workbook gives a geared motor and leaves VFD speed control unanswered.
+   - The workbook's "Info Needed" sheet is unanswered; its questions are covered by the confirmed product sheets except accessories for conveyors, impact and gravity rollers, the MS grade of structures and a past project to mention.
+10. **Search engines and AI assistants: the owner's part.** After the site goes live: add the site to Google Search Console and Bing Webmaster Tools and submit `https://www.bpfoundry.in/sitemap.xml` (Bing's index feeds ChatGPT search and Copilot); create or claim a Google Business Profile with the same name, address and phone numbers; link the site from the company's listings elsewhere (IndiaMART and similar), and add those addresses to `sameAs` in `organizationData` (`lib/seo.ts`). Check in Hostinger's panel that no setting blocks AI crawlers. More real photos, a past project per product and more knowledge base articles are what most strengthen the case for the company's expertise.

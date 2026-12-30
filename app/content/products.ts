@@ -1,8 +1,9 @@
 // Text of the products page. The words are the original's, including the
 // apparent typo "Fl belt" (see ARCHITECTURE.md); titles and labels are in
 // sentence case, as the site's design writes them. Casting equipment cards 05
-// to 08 are new: they lead to the product pages, with text from the product
-// page workbook.
+// to 08 and sand handling card 05 are new: they lead to the product pages,
+// with text from the product page workbooks. The conveyor roller card's grade
+// and diameters follow its product page.
 import type { PageHeroContent } from "~/components/site/PageHero";
 import { productPagePath } from "./product-pages";
 import type { SectionTitle } from "./titles";
@@ -158,6 +159,7 @@ export const productCategories: ProductCategory[] = [
           { label: "Length", value: "Custom" },
         ],
         tag: "Custom Length & Width",
+        page: productPagePath("conveyor-belt-systems"),
       },
       {
         number: "02",
@@ -166,10 +168,11 @@ export const productCategories: ProductCategory[] = [
         specs: [
           { label: "Material", value: "MS & GI tubing" },
           { label: "Bearings", value: "Precision machined housings" },
-          { label: "Grade", value: "Standard & heavy duty" },
-          { label: "Diameter", value: "63mm to 219mm" },
+          { label: "Grade", value: "Heavy duty" },
+          { label: "Diameter", value: "50mm to 150mm standard" },
         ],
         tag: "MS & GI · Heavy Duty",
+        page: productPagePath("conveyor-rollers"),
       },
       {
         number: "03",
@@ -181,6 +184,7 @@ export const productCategories: ProductCategory[] = [
           { label: "Discharge", value: "Custom angles" },
         ],
         tag: "Custom Fabricated",
+        page: productPagePath("sand-hoppers-and-bins"),
       },
       {
         number: "04",
@@ -192,6 +196,20 @@ export const productCategories: ProductCategory[] = [
           { label: "Supply", value: "Site-ready assembly" },
         ],
         tag: "Structural Fabrication",
+        page: productPagePath("sand-plant-structures"),
+      },
+      {
+        number: "05",
+        title: "Vibratory Knockout Machines",
+        text: "Vibratory knockout and shakeout machines that separate castings from moulds and sand, with a heavy fabricated deck and unbalanced-motor drive.",
+        specs: [
+          { label: "Deck", value: "As per box size" },
+          { label: "Drive", value: "Unbalanced (vibro) motors" },
+          { label: "Isolation", value: "Coil springs" },
+          { label: "Lead time", value: "25–30 days" },
+        ],
+        tag: "Built to Your Box Size",
+        page: productPagePath("vibratory-knockout-machine"),
       },
     ],
   },

@@ -6,6 +6,7 @@ import { NotFound } from "~/components/layout/NotFound";
 import { ClosingCta } from "~/components/site/ClosingCta";
 import { PageHero } from "~/components/site/PageHero";
 import type { ArticleFrontmatter } from "~/content/blog";
+import { articleData, breadcrumbData, pageMeta } from "~/lib/seo";
 
 interface ArticleModule {
   default: MDXContent;
@@ -22,10 +23,22 @@ function findArticle(slug: string | undefined): ArticleModule | undefined {
 export const meta: Route.MetaFunction = ({ params }) => {
   const article = findArticle(params.slug);
   if (!article) return [{ title: "Page Not Found" }];
-  return [
-    { title: article.frontmatter.metaTitle },
-    { name: "description", content: article.frontmatter.metaDescription },
-  ];
+  const { metaTitle, metaDescription } = article.frontmatter;
+  const path = `/blog/${params.slug}`;
+  return pageMeta({
+    title: metaTitle,
+    description: metaDescription,
+    path,
+    type: "article",
+    structuredData: [
+      articleData({ title: metaTitle, description: metaDescription, path }),
+      breadcrumbData([
+        { name: "Home", path: "/" },
+        { name: "Knowledge", path: "/blog" },
+        { name: metaTitle, path },
+      ]),
+    ],
+  });
 };
 
 export default function BlogArticle({ params }: Route.ComponentProps) {

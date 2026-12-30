@@ -4,11 +4,10 @@ import { GalleryItem } from "~/components/gallery/GalleryItem";
 import { PhotosComingSoon } from "~/components/gallery/PhotosComingSoon";
 import { PageHero } from "~/components/site/PageHero";
 import { galleryHero, galleryMeta, galleryTiles } from "~/content/gallery";
+import { pageMeta } from "~/lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: galleryMeta.title },
-  { name: "description", content: galleryMeta.description },
-];
+export const meta: Route.MetaFunction = () =>
+  pageMeta({ title: galleryMeta.title, description: galleryMeta.description, path: "/gallery" });
 
 export default function Gallery() {
   return (

@@ -20,7 +20,7 @@ The B.P. Engineers website (bpfoundry.in) in React and TypeScript, rebuilt from 
 ## Rules
 
 - Every push to `main` goes live on bpfoundry.in. Push only when the change is meant to be published. Never edit or push to the `deploy` branch by hand.
-- The site has the owner's approved design, described in ARCHITECTURE.md under "Design": every page has it except the product pages (`/products/<category>/<product>`, `content/product-pages/`, `components/product-page/`), which keep their own, described under "Product pages". Build new pages from the pieces in `components/site/`. Keep the words of the content files and the behaviour of links and forms unless asked to change them.
+- The site has the owner's approved design, described in ARCHITECTURE.md under "Design": every page has it except the product pages (`/products/<category>/<product>`, in two categories, casting equipment and sand handling; `content/product-pages/`, `components/product-page/`), which keep their own, described under "Product pages". Build new pages from the pieces in `components/site/`. Keep the words of the content files and the behaviour of links and forms unless asked to change them.
 - The oddities listed in ARCHITECTURE.md under "Kept from the original on purpose" are deliberate. Do not fix them without being asked.
 - Keep one piece of text as one piece. Do not write `{a}{b}` or `text{" "}` where a single run of text is meant: join it into one expression or put it in a content file. Splitting it shifts the letters by a fraction of a pixel.
 - Style with Tailwind classes. Colours, fonts, weights, type sizes, letter spacing and layout constants come from the theme in `app/app.css`. One-off measurements are written directly.
@@ -35,4 +35,5 @@ The B.P. Engineers website (bpfoundry.in) in React and TypeScript, rebuilt from 
 - Do not add state libraries, UI kits or data-fetching libraries without asking.
 - Contact details come from `app/content/site.ts`. Never hard-code phone numbers, the email address or WhatsApp links in components.
 - The contact and quote forms post to the live Google script. Do not submit them while developing or testing.
+- Every page declares its meta through `pageMeta` in `app/lib/seo.ts`, with a canonical address. `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt` are written at build time from the content files (`app/lib/llms.ts`): a new page or product appears in them by itself, but a new static page must be added to `sitePages` there. The company's description for machines is in `app/content/company-profile.ts`; state nothing there that the pages do not. See "Search engines and AI assistants" in ARCHITECTURE.md.
 - Update ARCHITECTURE.md when a decision in it changes.

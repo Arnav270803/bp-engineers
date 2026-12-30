@@ -1,19 +1,28 @@
 // The product pages, in the order of the series. Each page's text is in its own
-// file in this folder, taken from the product page workbook. This file is also
+// file in this folder, taken from the product page workbooks. This file is also
 // read by react-router.config.ts, so it imports nothing through "~/".
 import { bushes } from "./bushes";
 import { closingPins } from "./closing-pins";
+import { conveyorBeltSystems } from "./conveyor-belt-systems";
+import { conveyorRollers } from "./conveyor-rollers";
 import { keepTogether } from "./keep-together";
 import { matchplateMouldingPins } from "./matchplate-moulding-pins";
 import { mouldingBoxes } from "./moulding-boxes";
 import { palletCars } from "./pallet-cars";
-import type { OtherProduct, ProductPage } from "./types";
+import { sandHoppersAndBins } from "./sand-hoppers-and-bins";
+import { sandPlantStructures } from "./sand-plant-structures";
+import { castingEquipment, sandHandlingEquipment } from "./shared";
+import type { ProductCategory, ProductPage, RelatedCard } from "./types";
+import { vibratoryKnockoutMachine } from "./vibratory-knockout-machine";
 
-export type { DrawingKind, Headline, OtherProduct, ProductPage } from "./types";
-export { productPageText } from "./shared";
+export type { DrawingKind, Headline, ProductCategory, ProductPage, RelatedCard } from "./types";
+export { castingEquipment, productPageText, sandHandlingEquipment } from "./shared";
 
 // The page title and description are left as written.
 const tidy = (page: ProductPage): ProductPage => ({ ...keepTogether(page), meta: page.meta });
+
+/** The categories that have product pages, in the order the products page shows them. */
+export const productPageCategories: ProductCategory[] = [castingEquipment, sandHandlingEquipment];
 
 export const productPages: ProductPage[] = [
   mouldingBoxes,
@@ -21,6 +30,11 @@ export const productPages: ProductPage[] = [
   bushes,
   matchplateMouldingPins,
   closingPins,
+  conveyorBeltSystems,
+  conveyorRollers,
+  sandHoppersAndBins,
+  sandPlantStructures,
+  vibratoryKnockoutMachine,
 ].map(tidy);
 
 export function productPageHref(page: ProductPage): string {
@@ -37,6 +51,16 @@ export function findProductPage(
   return productPages.find((page) => page.category.slug === category && page.slug === slug);
 }
 
+/** The pages of one category, in order. */
+export function pagesInCategory(category: ProductCategory): ProductPage[] {
+  return productPages.filter((page) => page.category.slug === category.slug);
+}
+
+/** A page's place in its category, as "01 / 05". */
+export function seriesLabel(page: ProductPage): string {
+  return `${page.number} / ${String(pagesInCategory(page.category).length).padStart(2, "0")}`;
+}
+
 /** The address of the product page with this slug. */
 export function productPagePath(slug: string): string {
   const page = productPages.find((candidate) => candidate.slug === slug);
@@ -44,16 +68,19 @@ export function productPagePath(slug: string): string {
   return productPageHref(page);
 }
 
-/** The products a page lists as related, each with what its card shows. */
-export function relatedProducts(page: ProductPage): Array<OtherProduct & { key: string }> {
-  return page.related.map((item) => {
-    if (typeof item !== "string") return { ...item, key: item.name };
-    const other = productPages.find((candidate) => candidate.slug === item);
-    if (!other) throw new Error(`There is no product page "${item}".`);
+/**
+ * The products a page lists as related, each with what its card shows. A
+ * product of the same category is labelled with its place in the series, one
+ * of the other category with that category's name.
+ */
+export function relatedProducts(page: ProductPage): RelatedCard[] {
+  return page.related.map((slug) => {
+    const other = productPages.find((candidate) => candidate.slug === slug);
+    if (!other) throw new Error(`There is no product page "${slug}".`);
     return {
       key: other.slug,
       name: other.shortName,
-      label: `${other.number} / ${String(productPages.length).padStart(2, "0")}`,
+      label: other.category.slug === page.category.slug ? seriesLabel(other) : other.category.label,
       excerpt: other.hero.standfirst,
       drawing: other.drawing,
       to: productPageHref(other),

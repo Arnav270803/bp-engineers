@@ -12,4 +12,9 @@ export default [
   route("blog/:slug", "routes/blog-article.tsx"),
   route("contact", "routes/contact.tsx"),
   route("quote", "routes/quote.tsx"),
+  // Files for search engines and AI assistants, written at build time (lib/llms.ts).
+  route("robots.txt", "routes/robots-txt.ts"),
+  route("sitemap.xml", "routes/sitemap-xml.ts"),
+  route("llms.txt", "routes/llms-txt.ts"),
+  route("llms-full.txt", "routes/llms-full-txt.ts"),
 ] satisfies RouteConfig;

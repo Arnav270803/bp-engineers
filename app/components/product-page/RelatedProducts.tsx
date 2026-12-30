@@ -40,7 +40,7 @@ export function RelatedProducts({ page }: { page: ProductPage }) {
         <div>
           <Kicker label={text.kicker} />
           <h2 className="mt-4.5 text-editorial-title leading-[1.1] font-normal tracking-headline">
-            <HeadlineText headline={text.title} accentClass="text-editorial-accent" />
+            <HeadlineText headline={page.category.relatedTitle} accentClass="text-editorial-accent" />
           </h2>
         </div>
         <AppLink to="/products" className={cx(arrowLink, "shrink-0")}>

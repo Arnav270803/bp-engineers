@@ -7,6 +7,17 @@ export const site = {
   domain: "bpfoundry.in",
   canonicalUrl: "https://www.bpfoundry.in",
   address: { street: "Mubarikpur, Ramgarh Road", region: "Punjab, India" },
+  /** The address in parts, for structured data. */
+  postalAddress: { street: "Ramgarh Road", locality: "Mubarikpur", region: "Punjab", country: "IN" },
+  foundingYear: "1990",
+  /** Files in public/: the square logo, and the picture shown when a page is shared. */
+  logo: { path: "/logo.png", width: 512, height: 512 },
+  shareImage: {
+    path: "/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "B.P. Engineers: foundry equipment, made to endure",
+  },
   phones: [
     { label: "+91 98780 42569", href: "tel:+919878042569" },
     { label: "+91 98159 53331", href: "tel:+919815953331" },

@@ -3,11 +3,10 @@ import { QuoteForm } from "~/components/quote/QuoteForm";
 import { QuoteSidebar } from "~/components/quote/QuoteSidebar";
 import { PageHero } from "~/components/site/PageHero";
 import { quoteHero, quoteMeta } from "~/content/quote";
+import { pageMeta } from "~/lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: quoteMeta.title },
-  { name: "description", content: quoteMeta.description },
-];
+export const meta: Route.MetaFunction = () =>
+  pageMeta({ title: quoteMeta.title, description: quoteMeta.description, path: "/quote" });
 
 export default function Quote() {
   return (

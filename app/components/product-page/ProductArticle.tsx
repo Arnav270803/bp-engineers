@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { WhatsAppButton } from "~/components/layout/WhatsAppButton";
-import { productPageText, productPages, type ProductPage } from "~/content/product-pages";
+import { productPageText, type ProductPage } from "~/content/product-pages";
 import { Chapter, bodyText, leadText } from "./Chapter";
 import { ChapterNav, type ChapterLink } from "./ChapterNav";
 import { ExplodedBoxFigure } from "./ExplodedBoxFigure";
@@ -53,7 +53,7 @@ export function ProductArticle({ page }: { page: ProductPage }) {
     <div className="bg-editorial-surface font-editorial-serif text-editorial-ink">
       <ProductPageHeader />
       <main>
-        <ProductHero page={page} total={productPages.length} />
+        <ProductHero page={page} />
 
         <div className="grid grid-cols-[19%_minmax(0,1fr)_10.7%] gap-x-[4.6%] px-editorial-gutter upto-900:grid-cols-[minmax(0,1fr)] upto-900:px-5">
           <ChapterNav chapters={chapters} />

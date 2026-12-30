@@ -1,5 +1,8 @@
 # Read by Hostinger's LiteSpeed server. Copied into the build as it is.
 DirectoryIndex index.html
+# robots.txt, sitemap.xml and llms.txt contain dashes and quotes beyond ASCII.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml
 Options -Indexes
 RewriteEngine On
 
@@ -20,8 +23,8 @@ RewriteRule ^blog-moulding-box-guide\.html$ /blog/moulding-box-guide [R=301,L]
 RewriteRule ^contact\.html$ /contact [R=301,L]
 RewriteRule ^quote\.html$ /quote [R=301,L]
 
-# The product pages sit in a category folder that has no page of its own.
-RewriteRule ^products/casting-equipment/?$ /products [R=302,L]
+# The product pages sit in category folders that have no page of their own.
+RewriteRule ^products/(casting-equipment|sand-handling-equipment)/?$ /products [R=302,L]
 
 # Every page is a folder with an index.html: /about is answered with
 # about/index.html directly. DirectorySlash Off stops the server from first

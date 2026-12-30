@@ -5,11 +5,10 @@ import { ClosingCta } from "~/components/site/ClosingCta";
 import { PageHero } from "~/components/site/PageHero";
 import { Eyebrow, TitleText, sectionTitle } from "~/components/site/parts";
 import { blogHero, blogMeta, upcomingHeading, upcomingPosts } from "~/content/blog";
+import { pageMeta } from "~/lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: blogMeta.title },
-  { name: "description", content: blogMeta.description },
-];
+export const meta: Route.MetaFunction = () =>
+  pageMeta({ title: blogMeta.title, description: blogMeta.description, path: "/blog" });
 
 export default function Blog() {
   return (

@@ -202,6 +202,102 @@ function ConveyorRoller({ p }: { p: Palette }) {
   );
 }
 
+/** A hopper on legs: the bin, its tapered walls, the slide gate and a chute below. */
+function SandHopper({ p }: { p: Palette }) {
+  return (
+    <>
+      <line x1="30" y1="190" x2="270" y2="190" className={p.line} strokeWidth={2.2} />
+      <g className={p.line}>
+        <line x1="96" y1="100" x2="96" y2="190" />
+        <line x1="204" y1="100" x2="204" y2="190" />
+        <path d="M96 176L130 150M204 176L170 150" strokeWidth={1} />
+      </g>
+      <path d="M90 40H210V100L165 148H135L90 100Z" className={cx(p.line, p.fill)} />
+      <rect x="86" y="34" width="128" height="6" className={cx(p.line, p.fill)} />
+      <path d="M90 60Q150 50 210 60" className={p.axis} strokeWidth={0.8} strokeDasharray="5 4" />
+      <rect x="128" y="148" width="44" height="8" className={cx(p.accent, p.fill)} />
+      <line x1="172" y1="152" x2="196" y2="152" className={p.accent} />
+      <circle cx="199" cy="152" r="3" className={cx(p.accent, p.fill)} />
+      <path d="M138 156H162L157 174H143Z" className={cx(p.line, p.fill)} />
+      <g className={p.axis} strokeWidth={0.8} strokeDasharray="10 3 2 3">
+        <line x1="150" y1="24" x2="150" y2="186" />
+      </g>
+    </>
+  );
+}
+
+/** A raised platform on braced columns, with handrails and a stair up to it. */
+function PlantStructure({ p }: { p: Palette }) {
+  return (
+    <>
+      <line x1="24" y1="190" x2="276" y2="190" className={p.line} strokeWidth={2.2} />
+      <g className={p.accent} strokeWidth={1}>
+        <path d="M74 114L146 186M146 114L74 186M154 114L226 186M226 114L154 186" />
+      </g>
+      <g className={p.line}>
+        {[70, 150, 230].map((x) => (
+          <line key={x} x1={x} y1="112" x2={x} y2="190" />
+        ))}
+      </g>
+      <rect x="60" y="104" width="180" height="8" className={cx(p.line, p.fill)} />
+      <g className={p.line} strokeWidth={1.1}>
+        {[66, 108, 150, 192, 234].map((x) => (
+          <line key={x} x1={x} y1="104" x2={x} y2="72" />
+        ))}
+        <line x1="62" y1="72" x2="238" y2="72" />
+        <line x1="62" y1="88" x2="238" y2="88" strokeWidth={0.8} />
+      </g>
+      <g className={p.line}>
+        <line x1="26" y1="190" x2="62" y2="112" />
+        <line x1="26" y1="166" x2="62" y2="88" strokeWidth={1} />
+        {[0, 1, 2, 3, 4, 5].map((step) => {
+          const y = 178 - step * 12;
+          const x = 26 + (190 - y) * (36 / 78);
+          return <line key={step} x1={x} y1={y} x2={x + 11} y2={y} strokeWidth={1} />;
+        })}
+      </g>
+    </>
+  );
+}
+
+/** A grid deck on coil springs over its base, with a mould on it shown dashed and its vibro motor. */
+function KnockoutMachine({ p }: { p: Palette }) {
+  return (
+    <>
+      <line x1="30" y1="188" x2="270" y2="188" className={p.line} strokeWidth={2.2} />
+      <g className={p.axis} strokeWidth={1} strokeDasharray="5 4">
+        <rect x="96" y="76" width="108" height="42" />
+        <line x1="96" y1="97" x2="204" y2="97" />
+      </g>
+      <rect x="62" y="166" width="176" height="12" className={cx(p.line, p.fill)} />
+      <g className={p.line}>
+        <line x1="72" y1="178" x2="72" y2="188" />
+        <line x1="228" y1="178" x2="228" y2="188" />
+      </g>
+      {[84, 216].map((x) => (
+        <path
+          key={x}
+          d={`M${x} 138L${x - 7} 142L${x + 7} 147L${x - 7} 152L${x + 7} 157L${x - 7} 162L${x} 166`}
+          className={p.accent}
+        />
+      ))}
+      <g className={p.axis} strokeWidth={0.8} strokeDasharray="2 4">
+        {[112, 132, 152, 172, 192].map((x) => (
+          <line key={x} x1={x} y1="142" x2={x} y2="162" />
+        ))}
+      </g>
+      <rect x="50" y="118" width="200" height="20" className={cx(p.line, p.fill)} />
+      <g className={p.line} strokeWidth={0.8}>
+        {[66, 82, 98, 114, 130, 146, 162, 178, 194, 210, 226].map((x) => (
+          <line key={x} x1={x + 4} y1="122" x2={x + 4} y2="134" />
+        ))}
+      </g>
+      <rect x="250" y="116" width="18" height="24" className={cx(p.accent, p.fill)} />
+      <circle cx="259" cy="128" r="5" className={cx(p.accent, p.fill)} />
+    </>
+  );
+}
+
 /** The line drawing that stands for a product, on a 300 by 225 grid. */
 export function ProductDrawing({
   kind,
@@ -228,6 +324,9 @@ export function ProductDrawing({
       {kind === "closing-pins" && <ClosingPin p={p} />}
       {kind === "conveyor-belts" && <ConveyorBelt p={p} />}
       {kind === "conveyor-rollers" && <ConveyorRoller p={p} />}
+      {kind === "sand-hoppers" && <SandHopper p={p} />}
+      {kind === "sand-plant-structures" && <PlantStructure p={p} />}
+      {kind === "knockout-machine" && <KnockoutMachine p={p} />}
     </svg>
   );
 }

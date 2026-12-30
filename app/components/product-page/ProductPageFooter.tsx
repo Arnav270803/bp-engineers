@@ -1,5 +1,5 @@
 import { AppLink } from "~/components/ui/AppLink";
-import { productPageHref, productPageText, productPages, type ProductPage } from "~/content/product-pages";
+import { pagesInCategory, productPageHref, productPageText, type ProductPage } from "~/content/product-pages";
 import { productPageFooterText } from "~/content/product-pages/shared";
 import { site } from "~/content/site";
 import { cx } from "~/lib/cx";
@@ -35,8 +35,8 @@ export function ProductPageFooter({ current }: { current: ProductPage }) {
           </p>
         </div>
         <div>
-          <h4 className={heading}>{text.products}</h4>
-          {productPages.map((page) => (
+          <h4 className={heading}>{current.category.label}</h4>
+          {pagesInCategory(current.category).map((page) => (
             <AppLink
               key={page.slug}
               to={productPageHref(page)}

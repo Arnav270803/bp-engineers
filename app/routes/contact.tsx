@@ -7,11 +7,15 @@ import { PageHero } from "~/components/site/PageHero";
 import { Eyebrow, TitleText, sectionTitle } from "~/components/site/parts";
 import { contactDetailLabels, contactHero, contactIntro, contactMeta } from "~/content/contact";
 import { site } from "~/content/site";
+import { organizationData, pageMeta } from "~/lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: contactMeta.title },
-  { name: "description", content: contactMeta.description },
-];
+export const meta: Route.MetaFunction = () =>
+  pageMeta({
+    title: contactMeta.title,
+    description: contactMeta.description,
+    path: "/contact",
+    structuredData: [organizationData()],
+  });
 
 export default function Contact() {
   return (

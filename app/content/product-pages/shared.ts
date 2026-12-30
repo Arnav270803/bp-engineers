@@ -1,28 +1,20 @@
-// What the product pages have in common: their category, the products they
-// mention that have no page yet, and the words used on every page.
+// What the product pages have in common: their categories and the words used
+// on every page.
 import { keepTogether } from "./keep-together";
-import type { OtherProduct, ProductCategory } from "./types";
+import type { ProductCategory } from "./types";
 
-export const castingEquipment: ProductCategory = { slug: "casting-equipment", label: "Casting equipment" };
-
-// Related to pallet cars but without a page. They link to the products page;
-// their text is the home page's.
-export const conveyorBelts: OtherProduct = {
-  name: "Conveyor belt systems",
-  label: "Sand handling",
-  excerpt:
-    "Flat belt and troughed conveyor systems for sand transport. Custom lengths and widths with MS structural frames.",
-  drawing: "conveyor-belts",
-  to: "/products",
+export const castingEquipment: ProductCategory = {
+  slug: "casting-equipment",
+  label: "Casting equipment",
+  drawingPrefix: "",
+  relatedTitle: { lines: ["More from the "], accent: "casting floor." },
 };
 
-export const conveyorRollers: OtherProduct = {
-  name: "Conveyor rollers",
+export const sandHandlingEquipment: ProductCategory = {
+  slug: "sand-handling-equipment",
   label: "Sand handling",
-  excerpt:
-    "Idler, drive and return rollers in MS and GI. Precision-machined bearing housings for smooth operation.",
-  drawing: "conveyor-rollers",
-  to: "/products",
+  drawingPrefix: "S",
+  relatedTitle: { lines: ["More from the "], accent: "sand plant." },
 };
 
 /** The words used on every product page. */
@@ -107,8 +99,7 @@ export const productPageText = keepTogether({
   },
   related: {
     kicker: "Related products",
-    title: { lines: ["More from the "], accent: "casting floor." },
     view: "View product",
   },
-  footer: { products: "Products", company: "Company", contact: "Contact" },
+  footer: { company: "Company", contact: "Contact" },
 });

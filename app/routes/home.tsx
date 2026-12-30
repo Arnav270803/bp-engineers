@@ -8,13 +8,15 @@ import { KnowledgeSection } from "~/components/home/KnowledgeSection";
 import { PeopleSection, ProcessSection } from "~/components/home/PeopleSection";
 import { ClosingCta } from "~/components/site/ClosingCta";
 import { homeMeta } from "~/content/home";
-import { site } from "~/content/site";
+import { organizationData, pageMeta, websiteData } from "~/lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: homeMeta.title },
-  { name: "description", content: homeMeta.description },
-  { tagName: "link", rel: "canonical", href: site.canonicalUrl },
-];
+export const meta: Route.MetaFunction = () =>
+  pageMeta({
+    title: homeMeta.title,
+    description: homeMeta.description,
+    path: "/",
+    structuredData: [organizationData(), websiteData()],
+  });
 
 export default function Home() {
   return (

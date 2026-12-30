@@ -1,6 +1,6 @@
 import { Fragment, useId } from "react";
 import { AppLink } from "~/components/ui/AppLink";
-import { productPageText, type ProductPage } from "~/content/product-pages";
+import { productPageText, seriesLabel, type ProductPage } from "~/content/product-pages";
 import { FigureCaption } from "./Chapter";
 import { ProductDrawing } from "./ProductDrawing";
 
@@ -28,7 +28,7 @@ function DrawingPlate({ page }: { page: ProductPage }) {
         className="relative aspect-[4/3] h-[88%] upto-900:h-[70%]"
       />
       <span className={`${plateNote} top-6 left-7 upto-900:top-5 upto-900:left-6`}>
-        {`${productPageText.drawingNumber}${page.number} · ${productPageText.elevation}`}
+        {`${productPageText.drawingNumber}${page.category.drawingPrefix}${page.number} · ${productPageText.elevation}`}
       </span>
       <span className={`${plateNote} right-7 bottom-6 text-right upto-900:right-6 upto-900:bottom-5`}>
         {productPageText.madeBy}
@@ -40,7 +40,7 @@ function DrawingPlate({ page }: { page: ProductPage }) {
 }
 
 /** Breadcrumbs, the headline with its standfirst, and the large figure. */
-export function ProductHero({ page, total }: { page: ProductPage; total: number }) {
+export function ProductHero({ page }: { page: ProductPage }) {
   return (
     <>
       <nav
@@ -89,7 +89,7 @@ export function ProductHero({ page, total }: { page: ProductPage; total: number 
           </h1>
         </div>
         <aside className="pt-23 upto-900:pt-8.5">
-          <div className="text-23 leading-[1] text-editorial-faint">{`${page.number} / ${String(total).padStart(2, "0")}`}</div>
+          <div className="text-23 leading-[1] text-editorial-faint">{seriesLabel(page)}</div>
           <p className="mt-19.5 text-24 leading-[31px] upto-900:mt-4 upto-900:text-21 upto-900:leading-[29px]">
             {page.hero.standfirst}
           </p>
