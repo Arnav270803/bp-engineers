@@ -49,6 +49,22 @@ interface PageSeo {
   type?: "website" | "article";
   /** Structured data for the page. */
   structuredData?: LdObject[];
+  /** The picture of a shared link. Without one, the site's share card. */
+  image?: ShareImage;
+}
+
+/** A picture on this site, with its size, as `site.shareImage`. */
+export interface ShareImage {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** The picture a product page shares: its photo, if it has one. */
+export function productPageImage(page: ProductPage): ShareImage | undefined {
+  const photo = page.hero.image;
+  return photo && { path: photo.src, width: photo.width, height: photo.height, alt: photo.alt };
 }
 
 /** The title, description, canonical address, link preview tags and structured data of a page. */
@@ -58,9 +74,10 @@ export function pageMeta({
   path,
   type = "website",
   structuredData = [],
+  image: picture = site.shareImage,
 }: PageSeo): MetaDescriptor[] {
   const url = absoluteUrl(path);
-  const image = absoluteUrl(site.shareImage.path);
+  const image = absoluteUrl(picture.path);
   return [
     { title },
     { name: "description", content: description },
@@ -72,9 +89,9 @@ export function pageMeta({
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: image },
-    { property: "og:image:width", content: String(site.shareImage.width) },
-    { property: "og:image:height", content: String(site.shareImage.height) },
-    { property: "og:image:alt", content: site.shareImage.alt },
+    { property: "og:image:width", content: String(picture.width) },
+    { property: "og:image:height", content: String(picture.height) },
+    { property: "og:image:alt", content: picture.alt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
@@ -165,6 +182,7 @@ export function breadcrumbData(trail: Array<{ name: string; path: string }>): Ld
 /** A product page: the product with every specification, its questions and answers, and where it sits. */
 export function productPageData(page: ProductPage): LdObject[] {
   const url = absoluteUrl(productPageHref(page));
+  const photo = productPageImage(page);
   const product: LdObject = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -174,6 +192,15 @@ export function productPageData(page: ProductPage): LdObject[] {
       [page.hero.standfirst, page.overview.lead, ...(page.overview.body ?? [])].filter(Boolean).join(" "),
     ),
     url,
+    ...(photo && {
+      image: {
+        "@type": "ImageObject",
+        url: absoluteUrl(photo.path),
+        width: photo.width,
+        height: photo.height,
+        caption: photo.alt,
+      },
+    }),
     category: `Foundry equipment > ${page.category.label}`,
     brand: { "@type": "Brand", name: site.name },
     manufacturer: organizationRef,

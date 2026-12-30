@@ -20,6 +20,14 @@ export const palletCars: ProductPage = {
     standfirst:
       "Pallet cars work in one of the harshest parts of the foundry, with heavy loads, hot moulds, and sand and dust everywhere.",
     caption: "Pallet car, side elevation",
+    image: {
+      src: "/images/products/casting-equipment/pallet-cars.jpg",
+      width: 2000,
+      height: 625,
+      alt: "A pallet car with a ribbed deck, standing on its rails",
+      caption: "Pallet car on its rails",
+      layout: "fill",
+    },
   },
   overview: {
     title: { lines: ["Built to your line, in fabricated or "], accent: "cast iron." },

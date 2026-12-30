@@ -1,6 +1,6 @@
-import { Fragment, useId } from "react";
+import { Fragment, useId, type ReactNode } from "react";
 import { AppLink } from "~/components/ui/AppLink";
-import { productPageText, seriesLabel, type ProductPage } from "~/content/product-pages";
+import { productPageText, seriesLabel, type HeroImage, type ProductPage } from "~/content/product-pages";
 import { FigureCaption } from "./Chapter";
 import { ProductDrawing } from "./ProductDrawing";
 
@@ -8,8 +8,8 @@ const crumbSeparator = "mx-4.25 font-normal text-editorial-faint upto-900:mx-2.5
 const plateNote =
   "absolute font-editorial-sans text-9 leading-[14px] tracking-caps-wide text-editorial-on-dark-muted uppercase";
 
-/** The product's drawing on a dark sheet, standing in for a photo until there is one. */
-function DrawingPlate({ page }: { page: ProductPage }) {
+/** The figure's dark sheet: a faint grid inside a thin frame. */
+function Sheet({ children }: { children: ReactNode }) {
   const grid = `grid${useId().replace(/[^\w-]/g, "")}`;
   return (
     <div className="relative flex h-[374px] items-center justify-center overflow-hidden bg-editorial-dark upto-900:h-60">
@@ -22,6 +22,15 @@ function DrawingPlate({ page }: { page: ProductPage }) {
         <rect width="100%" height="100%" fill={`url(#${grid})`} />
       </svg>
       <div className="pointer-events-none absolute inset-3 border border-[rgba(238,236,229,0.12)]"></div>
+      {children}
+    </div>
+  );
+}
+
+/** The product's drawing on the dark sheet, standing in for a photo until there is one. */
+function DrawingPlate({ page }: { page: ProductPage }) {
+  return (
+    <Sheet>
       <ProductDrawing
         kind={page.drawing}
         tone="dark"
@@ -35,7 +44,43 @@ function DrawingPlate({ page }: { page: ProductPage }) {
         <br />
         {`${page.shortName} · ${productPageText.notToScale}`}
       </span>
-    </div>
+    </Sheet>
+  );
+}
+
+/** A photo that is not wide enough to fill the figure, shown whole on the dark sheet. */
+function PhotoPlate({ page, image }: { page: ProductPage; image: HeroImage }) {
+  return (
+    <Sheet>
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        className="relative h-[88%] w-auto max-w-[88%] object-contain upto-900:h-[82%]"
+      />
+      <span className={`${plateNote} right-7 bottom-6 text-right upto-900:hidden`}>
+        {productPageText.madeBy}
+        <br />
+        {page.shortName}
+      </span>
+    </Sheet>
+  );
+}
+
+/** The photo of the product if it has one, else its drawing. */
+function Figure({ page }: { page: ProductPage }) {
+  const { image } = page.hero;
+  if (!image) return <DrawingPlate page={page} />;
+  if (image.layout === "sheet") return <PhotoPlate page={page} image={image} />;
+  return (
+    <img
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      className="h-[374px] w-full object-cover upto-900:h-60"
+    />
   );
 }
 
@@ -102,16 +147,12 @@ export function ProductHero({ page }: { page: ProductPage }) {
       </section>
 
       <figure className="mt-8 px-editorial-gutter upto-900:mt-7.5 upto-900:px-5">
-        {page.hero.image ? (
-          <img
-            src={page.hero.image.src}
-            alt={page.hero.image.alt}
-            className="h-[374px] w-full object-cover upto-900:h-60"
-          />
-        ) : (
-          <DrawingPlate page={page} />
-        )}
-        <FigureCaption number="01" text={page.hero.caption} aside={productPageText.scroll} />
+        <Figure page={page} />
+        <FigureCaption
+          number="01"
+          text={page.hero.image?.caption ?? page.hero.caption}
+          aside={productPageText.scroll}
+        />
       </figure>
     </>
   );

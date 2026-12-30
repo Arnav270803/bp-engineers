@@ -19,6 +19,14 @@ export const mouldingBoxes: ProductPage = {
     title: { lines: ["Precision", "moulding boxes,"], accent: "cope & drag." },
     standfirst: "Cope, drag and cheek boxes, fabricated in mild steel and VMC machined to 0.1 mm accuracy.",
     caption: "Cope and drag, assembled",
+    image: {
+      src: "/images/products/casting-equipment/moulding-boxes.jpg",
+      width: 1231,
+      height: 800,
+      alt: "A moulding box with its pins and lugs on a foundry floor, with an assembled pair of boxes behind it",
+      caption: "Moulding box, with an assembled pair behind it",
+      layout: "sheet",
+    },
   },
   overview: {
     title: { lines: ["Your mould halves close and align the same way on "], accent: "every cycle." },

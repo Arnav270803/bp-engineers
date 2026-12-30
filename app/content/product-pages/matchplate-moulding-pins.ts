@@ -20,6 +20,14 @@ export const matchplateMouldingPins: ProductPage = {
     standfirst:
       "Matchplate or moulding pins locate the pattern plate and moulding box accurately during moulding.",
     caption: "Moulding pin, elevation",
+    image: {
+      src: "/images/products/casting-equipment/matchplate-moulding-pins.jpg",
+      width: 600,
+      height: 800,
+      alt: "Thirteen moulding pins, threaded at one end, set in a steel rack",
+      caption: "Moulding pins in a rack",
+      layout: "sheet",
+    },
   },
   overview: {
     title: { lines: ["Any pin error carries into the "], accent: "finished mould." },

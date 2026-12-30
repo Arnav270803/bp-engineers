@@ -54,7 +54,8 @@ app/
   assets/pages/           the owner's photos and film stills used on other pages
   app.css                 base rules, theme, Tailwind entry
 public/                   files copied into the build as they are: .htaccess, the favicons,
-                          logo.png (512px, for structured data), og-image.png (1200×630, for shared links)
+                          logo.png (512px, for structured data), og-image.png (1200×630, for shared links),
+                          images/products/ (the product pages' photos, at fixed addresses)
 scripts/preview.mjs       serves the production build locally
 .github/workflows/        deploy.yml: builds on every push to main and publishes the deploy branch
 ```
@@ -156,7 +157,7 @@ They are new pages, not part of the original, and the owner approved a design of
 
 - The theme values are prefixed `editorial-` (see [Styling](#styling)). Sizes reach their full value at a 1440px window and shrink with it; below 900px the layout is one column.
 - The fonts are Gelasio, Arimo and Archivo Black from Google Fonts, loaded for every page by `root.tsx` (`site.fontsUrl`); Archivo Black is used by these pages only. Gelasio and Arimo have the measurements of Georgia and Arial, so the layout does not move while they load.
-- There are no product photos yet, so the large figure at the top shows the product's line drawing (`ProductDrawing`). Each product has its own drawing; the hopper, platform structure and knockout deck were added with the sand handling pages. Setting `hero.image` in a page's file replaces it with a photo.
+- The large figure at the top shows the product's photo, or its line drawing (`ProductDrawing`) while it has none. Each product has its own drawing; the hopper, platform structure and knockout deck were added with the sand handling pages. A photo is set by `hero.image` in the page's file, with its size, a description and its own caption, which replaces the drawing's. A wide photo (`layout: "fill"`) fills the figure and is cropped to it, as the conveyor belts and pallet cars are. Any other (`layout: "sheet"`) is shown whole on the figure's dark sheet, where the drawing would be, at the drawing's height, so no photo is cut or enlarged beyond its own size. The photos are in `public/images/products/<category>/<product>.jpg`, not `app/assets/`, because the page files must stay free of imports (see Content above); their addresses stay the same from build to build. Six pages have photos (added on 2026-12-30, from the owner's image library): moulding boxes, pallet cars, matchplate and moulding pins, conveyor belts, conveyor rollers and the knockout machine. Bushes, closing pins, hoppers and plant structures still show drawings.
 - The contents list and the round quote link stay in view beside the text, and the list marks the chapter being read. Their links scroll without adding a history entry. A `#` entry made by the browser carries no router state, so `lib/navigation.ts` files it under the same key as the first page of the visit, and Back would put that page at the wrong position; it would also have to step back through each `#` before leaving the page.
 - No animation was added. Scrolling to a chapter is smooth, as `scroll-behavior: smooth` already makes every `#` link on the site.
 
@@ -182,7 +183,7 @@ On 2026-11-02 the owner approved a new design for the home page, given as five s
 
 **Words.** The content files keep the original's words. Titles, labels and buttons are in sentence case, as the design writes them, and a title is split into its words and its accent. The arrows that followed some labels ("Request Quote →") are drawn as icons. The design's own labels, such as "Coming soon" over the announced guides, are new.
 
-**Photos.** The owner's photos are in `app/assets/home/` and `app/assets/pages/`, with stills taken from the factory film. A product or gallery tile without a real photo shows a placeholder, never an unrelated photo. Three placeholders on the home page are still cut from the approved design's screenshots (see [Home page](#home-page)).
+**Photos.** The owner's photos are in `app/assets/home/` and `app/assets/pages/`, with stills taken from the factory film, and the product pages' photos in `public/images/products/`. A product or gallery tile without a real photo shows a placeholder, never an unrelated photo. Since 2026-12-30 no placeholder from the approved design's screenshots is left (see [Home page](#home-page)).
 
 **Behaviour.** The redesign kept what the pages do: the product tabs, the stretched links of the product cards, the gallery's filter buttons that do nothing, the `#` links of the announced articles, and the forms, which send the same fields to the same script and keep their quirks (see [Kept from the original on purpose](#kept-from-the-original-on-purpose)). No animation was added.
 
@@ -191,7 +192,7 @@ On 2026-11-02 the owner approved a new design for the home page, given as five s
 - **Home:** see [Home page](#home-page).
 - **About:** the story beside a workshop photo, with the pull quote; the five years of the journey; the company profile on the deep green; the six capabilities; the three values on the warm band; the closing call.
 - **Products:** the three categories as tabs, each product a card with its number, tag, text and specifications under thin rules; a card with a product page has an arrow and leads there. The warm band asks about custom sizes.
-- **Gallery:** the filter buttons, then eight tiles. Five show the owner's photos and film stills; the pouring ladle, conveyor system and conveyor rollers tiles wait for photos. The stone band says more photos are coming.
+- **Gallery:** the filter buttons, then eight tiles. Five show the owner's photos and film stills; the pouring ladle, conveyor system and conveyor rollers tiles show the home page's pictures of them. The stone band says more photos are coming.
 - **Knowledge:** the featured guide beside its picture, the six announced guides as cards, the closing call. An **article** has its category and byline, then the text with serif headings, rules and tables, and a sidebar that stays in view.
 - **Contact:** the contact details between thin rules, a panel that opens Google Maps, and the enquiry form on the deep green.
 - **Quote:** the direct contacts and the promises beside the form, whose three parts are numbered, and the submit bar.
@@ -213,7 +214,7 @@ The home page is the source of the site's design (see [Design](#design)) and rep
 - On wider screens the film is never taller than the screen, less room for its control, so it can always be seen whole at once. The control pauses and plays the film: under it on wider screens, at the foot of the hero on phones. The film plays muted and on a loop once the page is ready, except for visitors who ask their system for less motion, who see the poster and the play button. On phones the WhatsApp button floats over the film's corner, as it floats over everything else on the site.
 - `npm run preview` sends part of a file when the browser asks for one, as Hostinger and Vercel do: browsers ask for parts of a film to jump within it, and Safari plays no film without them.
 
-**Photos.** The photos are in `app/assets/home/`. Three are the owner's own photos of moulding boxes: the Moulding boxes card (`moulding-boxes.jpg`), the workshop (`workshop.jpg`) and the featured guide (`knowledge-moulding-boxes.jpg`, the product on white, widened with white to the frame's shape). The Pouring ladles, Conveyor systems and Conveyor rollers cards are still placeholders, cut from the approved design's screenshots and cleaned of the text printed over them. To change a photo, replace the file of the same name; the layout crops each photo to its frame. To change the film, replace `hero-film.mp4` and its poster with another upright film.
+**Photos.** The photos are in `app/assets/home/`. Three are the owner's own photos of moulding boxes: the Moulding boxes card (`moulding-boxes.jpg`), the workshop (`workshop.jpg`) and the featured guide (`knowledge-moulding-boxes.jpg`, the product on white, widened with white to the frame's shape). The Pouring ladles, Conveyor systems and Conveyor rollers cards show pictures from the owner's image library, cut to the cards' 3:2 shape (2026-12-30); until then they were placeholders cut from the approved design's screenshots. To change a photo, replace the file of the same name; the layout crops each photo to its frame. To change the film, replace `hero-film.mp4` and its poster with another upright film.
 
 **Details.**
 
@@ -267,7 +268,7 @@ The owner's aim is that people searching for foundry equipment, and AI assistant
 **2. Each page describes itself** (`lib/seo.ts`, through `pageMeta` in each route's `meta`):
 
 - Title, description and a canonical address on every page, on `https://www.bpfoundry.in`.
-- Link preview tags (Open Graph, Twitter), with `public/og-image.png`, so a link shared on WhatsApp, LinkedIn or elsewhere shows the company's card.
+- Link preview tags (Open Graph, Twitter), with `public/og-image.png`, so a link shared on WhatsApp, LinkedIn or elsewhere shows the company's card. A product page with a photo shows its photo instead.
 - Structured data (JSON-LD, schema.org), which states facts in a form machines read without guessing:
 
 | Page | Structured data |
@@ -275,7 +276,7 @@ The owner's aim is that people searching for foundry equipment, and AI assistant
 | Home | `Organization` in full (address, phones, email, founding year, logo, areas of expertise, catalogue of products) and `WebSite` |
 | About, Contact | `Organization` in full |
 | Products | `ItemList` of the product pages, `BreadcrumbList` |
-| Each product page | `Product` with every specification as a property and its related products, `FAQPage` with its questions and answers, `BreadcrumbList` |
+| Each product page | `Product` with its photo if it has one, every specification as a property and its related products, `FAQPage` with its questions and answers, `BreadcrumbList` |
 | Article | `Article` written and published by the company, `BreadcrumbList` |
 
 The company's description, areas of expertise and key facts are in `content/company-profile.ts`. Every fact there is also stated on a page; keep the two in step. The products have no price, so the `Product` data has no offer: Google may report the product snippets as missing a field, which does no harm.
@@ -366,7 +367,7 @@ So every push to `main` that passes the checks goes live within a few minutes. I
 2. **Meaning of growth:** whether app features are expected, or only more content. The design assumes content first.
 3. **Node version:** Node 22.22 or later is needed before moving to React Router 8. The deploy workflow uses the latest Node 22.
 4. **Page views in Google Analytics:** confirm after the first deploy that moving between pages records page views (see [Forms and analytics](#forms-and-analytics)).
-5. **Product photos:** the product pages show line drawings until there are photos (see [Product pages](#product-pages)). On the home page, three product photos are still placeholders taken from its approved design (see [Home page](#home-page)); in the gallery, three tiles wait for photos.
+5. **Product photos:** bushes, closing pins, hoppers and plant structures still show line drawings (see [Product pages](#product-pages)). Several of the pictures used since 2026-12-30 are not camera photos. The content credentials in the owner's conveyor file say it was made with ChatGPT; the knockout machine picture shows the same machine as a ChatGPT file in the library, set in a workshop; the moulding box and pallet car pictures look like 3D renders and carry Claude's credentials (Claude supplied the file and may have made it); the roller photo was edited to repeat its stacks. The pins and ladle photos carry no such record. Making the web copies dropped this metadata; the originals keep it. Replace them with photos of the real products when there are some: buyers and search engines give real photos more weight.
 6. **The "page not found" screen** is `__spa-fallback.html`, served for unknown addresses. React reports a hydration mismatch on it (error 418) and draws the page in the browser instead; the visitor sees the right page. It was so before the redesign.
 7. **Drawing uploads:** the product page form asks for drawings by WhatsApp or email. Uploading them needs the Google Apps Script to accept files.
 8. **Workbook questions:** bush hardness is 58–62 HRC in the Bushes specifications but 58–60 HRC in its FAQ and on the Moulding Boxes page; the pallet car bearing make "NGC" may mean NBC. The pages show both as written.

@@ -1,8 +1,8 @@
 // Text, pictures and the film of the home page, in its own design
 // (ARCHITECTURE.md, "Home page"). The film and the moulding box, workshop and
-// guide photos are the owner's; the other three product photos are still
-// placeholders taken from the approved design. Replace a file in
-// app/assets/home/ to change one.
+// guide photos are the owner's; the pouring ladle, conveyor and roller pictures
+// are product pictures the owner supplied. Replace a file in app/assets/home/
+// to change one.
 import conveyorRollers from "~/assets/home/conveyor-rollers.jpg";
 import conveyorSystems from "~/assets/home/conveyor-systems.jpg";
 import heroFilm from "~/assets/home/hero-film.mp4";

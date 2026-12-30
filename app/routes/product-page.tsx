@@ -3,7 +3,7 @@ import { NotFound } from "~/components/layout/NotFound";
 import { ProductArticle } from "~/components/product-page/ProductArticle";
 import { findProductPage, productPageHref } from "~/content/product-pages";
 import type { FrameHandle } from "~/lib/frame";
-import { pageMeta, productPageData } from "~/lib/seo";
+import { pageMeta, productPageData, productPageImage } from "~/lib/seo";
 
 // A product page draws its own header and footer. An address that names no
 // product keeps the site's frame and shows "page not found".
@@ -19,6 +19,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
     description: page.meta.description,
     path: productPageHref(page),
     structuredData: productPageData(page),
+    image: productPageImage(page),
   });
 };
 

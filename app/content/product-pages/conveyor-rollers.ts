@@ -22,6 +22,14 @@ export const conveyorRollers: ProductPage = {
     title: { lines: ["Conveyor rollers:", "idler, return"], accent: "and drive." },
     standfirst: "Conveyor rollers carry the belt, or the load itself, along every metre of a conveyor.",
     caption: "Conveyor roller, elevation",
+    image: {
+      src: "/images/products/sand-handling-equipment/conveyor-rollers.jpg",
+      width: 857,
+      height: 800,
+      alt: "Stacks of red-brown conveyor rollers with their shafts, loaded on a truck",
+      caption: "Conveyor rollers, loaded on a truck",
+      layout: "sheet",
+    },
   },
   overview: {
     title: { lines: ["Machined housings keep the bearing "], accent: "square to the shaft." },

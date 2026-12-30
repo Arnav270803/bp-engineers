@@ -15,7 +15,7 @@ import { castingEquipment, sandHandlingEquipment } from "./shared";
 import type { ProductCategory, ProductPage, RelatedCard } from "./types";
 import { vibratoryKnockoutMachine } from "./vibratory-knockout-machine";
 
-export type { DrawingKind, Headline, ProductCategory, ProductPage, RelatedCard } from "./types";
+export type { DrawingKind, Headline, HeroImage, ProductCategory, ProductPage, RelatedCard } from "./types";
 export { castingEquipment, productPageText, sandHandlingEquipment } from "./shared";
 
 // The page title and description are left as written.

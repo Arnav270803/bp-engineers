@@ -39,6 +39,22 @@ export interface RelatedCard {
   to: string;
 }
 
+/**
+ * A photo of the product, in public/images/products/. A wide photo fills the
+ * large figure; any other sits on the figure's dark sheet, where the drawing
+ * would be, and is shown whole.
+ */
+export interface HeroImage {
+  /** Its address, as "/images/products/<category>/<product>.jpg". */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Under the figure, in place of the drawing's caption. */
+  caption: string;
+  layout: "fill" | "sheet";
+}
+
 export interface ProductPage {
   slug: string;
   category: ProductCategory;
@@ -56,7 +72,7 @@ export interface ProductPage {
     standfirst: string;
     caption: string;
     /** A photo for the large figure. Without one, the product's drawing is shown. */
-    image?: { src: string; alt: string };
+    image?: HeroImage;
   };
   overview: {
     title: Headline;

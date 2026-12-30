@@ -1,8 +1,11 @@
 // Text and photos of the gallery page. The words are the original's; titles and
-// labels are in sentence case, as the site's design writes them. Five tiles show
-// the owner's own photos and stills from the factory film; the others wait for
-// photos and say so.
+// labels are in sentence case, as the site's design writes them. Every tile shows
+// one of the owner's photos, a still from the factory film or a product picture
+// the owner supplied; a tile without one would wait for it and say so.
+import conveyorRollers from "~/assets/home/conveyor-rollers.jpg";
+import conveyorSystems from "~/assets/home/conveyor-systems.jpg";
 import mouldingBoxes from "~/assets/home/moulding-boxes.jpg";
+import pouringLadles from "~/assets/home/pouring-ladles.jpg";
 import welding from "~/assets/home/workshop.jpg";
 import cnc from "~/assets/pages/gallery-cnc.jpg";
 import facility from "~/assets/pages/gallery-facility.jpg";
@@ -50,9 +53,24 @@ export const galleryTiles: GalleryTile[] = [
     category: "Casting Equipment",
     image: mouldingBoxes,
   },
-  { name: "Pouring Ladle", title: "Crane Handled Pouring Ladle", category: "Casting Equipment" },
-  { name: "Conveyor System", title: "Sand Conveyor Belt System", category: "Sand Handling" },
-  { name: "Conveyor Rollers", title: "Heavy Duty Conveyor Rollers", category: "Sand Handling" },
+  {
+    name: "Pouring Ladle",
+    title: "Crane Handled Pouring Ladle",
+    category: "Casting Equipment",
+    image: pouringLadles,
+  },
+  {
+    name: "Conveyor System",
+    title: "Sand Conveyor Belt System",
+    category: "Sand Handling",
+    image: conveyorSystems,
+  },
+  {
+    name: "Conveyor Rollers",
+    title: "Heavy Duty Conveyor Rollers",
+    category: "Sand Handling",
+    image: conveyorRollers,
+  },
   {
     name: "Welding Shop",
     title: "MIG Welding — Structural Assembly",
