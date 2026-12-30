@@ -88,9 +88,23 @@ export function Chapter({ id, number, label, title, tone = "plain", children }: 
 }
 
 /** The line under a figure: its number and title, and an optional note on the right. */
-export function FigureCaption({ number, text, aside }: { number: string; text: string; aside?: string }) {
+export function FigureCaption({
+  number,
+  text,
+  aside,
+  live = false,
+}: {
+  number: string;
+  text: string;
+  aside?: string;
+  /** Read out again by screen readers when it changes, as under a slideshow. */
+  live?: boolean;
+}) {
   return (
-    <figcaption className="flex items-center justify-between gap-4 border-b border-b-editorial-line pt-2.75 pb-3 font-editorial-sans text-10 leading-[12px] tracking-caps text-editorial-muted uppercase upto-900:flex-col upto-900:items-start upto-900:gap-1.5">
+    <figcaption
+      aria-live={live ? "polite" : undefined}
+      className="flex items-center justify-between gap-4 border-b border-b-editorial-line pt-2.75 pb-3 font-editorial-sans text-10 leading-[12px] tracking-caps text-editorial-muted uppercase upto-900:flex-col upto-900:items-start upto-900:gap-1.5"
+    >
       <span>
         {`${productPageText.figure} ${number}`}
         <span className="mx-3.5">/</span>

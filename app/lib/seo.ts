@@ -61,10 +61,19 @@ export interface ShareImage {
   alt: string;
 }
 
-/** The picture a product page shares: its photo, if it has one. */
+/** The pictures of a product page, as `site.shareImage`; the first is the one it shares. */
+function productPageImages(page: ProductPage): ShareImage[] {
+  return (page.hero.images ?? []).map((photo) => ({
+    path: photo.src,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.alt,
+  }));
+}
+
+/** The picture a product page shares: its first picture, if it has one. */
 export function productPageImage(page: ProductPage): ShareImage | undefined {
-  const photo = page.hero.image;
-  return photo && { path: photo.src, width: photo.width, height: photo.height, alt: photo.alt };
+  return productPageImages(page)[0];
 }
 
 /** The title, description, canonical address, link preview tags and structured data of a page. */
@@ -182,7 +191,7 @@ export function breadcrumbData(trail: Array<{ name: string; path: string }>): Ld
 /** A product page: the product with every specification, its questions and answers, and where it sits. */
 export function productPageData(page: ProductPage): LdObject[] {
   const url = absoluteUrl(productPageHref(page));
-  const photo = productPageImage(page);
+  const photos = productPageImages(page);
   const product: LdObject = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -192,14 +201,14 @@ export function productPageData(page: ProductPage): LdObject[] {
       [page.hero.standfirst, page.overview.lead, ...(page.overview.body ?? [])].filter(Boolean).join(" "),
     ),
     url,
-    ...(photo && {
-      image: {
+    ...(photos.length > 0 && {
+      image: photos.map((photo) => ({
         "@type": "ImageObject",
         url: absoluteUrl(photo.path),
         width: photo.width,
         height: photo.height,
         caption: photo.alt,
-      },
+      })),
     }),
     category: `Foundry equipment > ${page.category.label}`,
     brand: { "@type": "Brand", name: site.name },

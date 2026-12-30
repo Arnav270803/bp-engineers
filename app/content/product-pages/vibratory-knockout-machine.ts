@@ -20,14 +20,32 @@ export const vibratoryKnockoutMachine: ProductPage = {
     standfirst:
       "A vibratory knockout (shakeout) machine breaks the sand mould away from the casting after cooling.",
     caption: "Knockout deck on spring mounts, elevation",
-    image: {
-      src: "/images/products/sand-handling-equipment/vibratory-knockout-machine.jpg",
-      width: 1067,
-      height: 800,
-      alt: "An orange vibratory knockout machine on coil springs, with its vibro motor, on a workshop floor",
-      caption: "Knockout machine on spring mounts",
-      layout: "sheet",
-    },
+    images: [
+      {
+        src: "/images/products/sand-handling-equipment/vibratory-knockout-machine.jpg",
+        width: 1067,
+        height: 800,
+        alt: "An orange vibratory knockout machine on coil springs, with its vibro motor, on a workshop floor",
+        caption: "Knockout machine on spring mounts",
+        layout: "sheet",
+      },
+      {
+        src: "/images/products/sand-handling-equipment/vibratory-knockout-machine-white.jpg",
+        width: 1155,
+        height: 800,
+        alt: "The knockout machine on white: grid deck, vibro motor and coil springs on a black base frame",
+        caption: "Grid deck, vibro motor and coil springs",
+        layout: "sheet",
+      },
+      {
+        src: "/images/products/sand-handling-equipment/vibratory-knockout-machine-workshop.jpg",
+        width: 1067,
+        height: 800,
+        alt: "The knockout machine on a workshop floor, beside a CNC machine",
+        caption: "Knockout machine in the workshop",
+        layout: "sheet",
+      },
+    ],
   },
   overview: {
     title: { lines: ["Clears moulds quickly and "], accent: "recovers more sand." },

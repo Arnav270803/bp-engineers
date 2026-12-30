@@ -20,14 +20,24 @@ export const conveyorBeltSystems: ProductPage = {
     standfirst:
       "Belt conveyors keep sand moving around the foundry: return sand from knockout back to the sand plant, and prepared sand from the mixer to the moulding stations.",
     caption: "Belt conveyor, side elevation",
-    image: {
-      src: "/images/products/sand-handling-equipment/conveyor-belt-systems.jpg",
-      width: 1922,
-      height: 600,
-      alt: "Three belt conveyors stacked in one steel frame, with yellow side guards marked B.P. Engineers",
-      caption: "Belt conveyors in a three-tier frame",
-      layout: "fill",
-    },
+    images: [
+      {
+        src: "/images/products/sand-handling-equipment/conveyor-belt-systems.jpg",
+        width: 1922,
+        height: 600,
+        alt: "Three belt conveyors stacked in one steel frame, with yellow side guards marked B.P. Engineers",
+        caption: "Belt conveyors in a three-tier frame",
+        layout: "fill",
+      },
+      {
+        src: "/images/products/sand-handling-equipment/conveyor-belt-systems-white.jpg",
+        width: 1600,
+        height: 539,
+        alt: "The three-tier belt conveyor frame from the side, on white",
+        caption: "Three-tier frame, side view",
+        layout: "sheet",
+      },
+    ],
   },
   overview: {
     title: { lines: ["Less spillage, less maintenance, and sand that "], accent: "keeps moving." },

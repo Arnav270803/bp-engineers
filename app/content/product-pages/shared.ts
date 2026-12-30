@@ -40,6 +40,8 @@ export const productPageText = keepTogether({
   madeWhere: "Mubarikpur, Punjab · Since 1990",
   figure: "Fig.",
   scroll: "Scroll to explore ↓",
+  /** The slideshow of a product's pictures, for screen readers and its buttons. */
+  slides: { label: "pictures", previous: "Previous picture", next: "Next picture", of: "of" },
   drawingNumber: "Drg. BP-",
   elevation: "Elevation",
   notToScale: "Not to scale",

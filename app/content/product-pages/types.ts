@@ -40,17 +40,17 @@ export interface RelatedCard {
 }
 
 /**
- * A photo of the product, in public/images/products/. A wide photo fills the
- * large figure; any other sits on the figure's dark sheet, where the drawing
- * would be, and is shown whole.
+ * A picture of the product, in public/images/products/. A wide picture fills
+ * the large figure; any other sits on the figure's dark sheet, where the
+ * drawing would be, and is shown whole.
  */
 export interface HeroImage {
-  /** Its address, as "/images/products/<category>/<product>.jpg". */
+  /** Its address, as "/images/products/<category>/<product>-<view>.jpg". */
   src: string;
   width: number;
   height: number;
   alt: string;
-  /** Under the figure, in place of the drawing's caption. */
+  /** Under the figure while the picture is shown. */
   caption: string;
   layout: "fill" | "sheet";
 }
@@ -70,9 +70,14 @@ export interface ProductPage {
     eyebrow: string;
     title: Headline;
     standfirst: string;
+    /** Under the figure while the drawing is shown. */
     caption: string;
-    /** A photo for the large figure. Without one, the product's drawing is shown. */
-    image?: HeroImage;
+    /**
+     * Pictures for the large figure, shown as a slideshow that ends with the
+     * drawing. The first is also the picture of a shared link. Without any,
+     * the figure is the drawing alone.
+     */
+    images?: HeroImage[];
   };
   overview: {
     title: Headline;
