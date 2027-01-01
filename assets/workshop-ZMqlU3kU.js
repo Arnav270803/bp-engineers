@@ -1,0 +1,1 @@
+var e=`/assets/conveyor-rollers-Cr8wRUQg.jpg`,t=`/assets/conveyor-systems-BH4qxK23.jpg`,n=`/assets/moulding-boxes-Dc-OPgLf.jpg`,r=`/assets/pouring-ladles-Dh42_ay9.jpg`,i=`/assets/workshop-q9nPWVPI.jpg`;export{e as a,t as i,r as n,n as r,i as t};
