@@ -9,7 +9,10 @@ import { PillLink } from "./parts";
 const logoSizes = {
   regular: { mark: "text-30", line: "mt-4.5 text-9" },
   // Over the home page's hero, where the company's name leads (asked for by the owner on 2027-01-02).
-  large: { mark: "text-42 upto-600:text-36", line: "mt-6 text-13 upto-600:mt-5 upto-600:text-11" },
+  large: {
+    mark: "text-landing-logo-hero",
+    line: "mt-[clamp(20px,2.1vw,34px)] text-landing-logo-hero-line",
+  },
 };
 
 /** "B.P." over "ENGINEERS", as drawn in the site's design. */
