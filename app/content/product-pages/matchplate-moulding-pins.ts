@@ -88,7 +88,7 @@ export const matchplateMouldingPins: ProductPage = {
       { label: "MOQ", value: "20 sets" },
     ],
   },
-  reasons: ["30+ years in foundry equipment manufacturing", "Made to your drawing or sample"],
+  reasons: ["35+ years in foundry equipment manufacturing", "Made to your drawing or sample"],
   faqs: [
     {
       question: "Can you make to my drawing or match a sample?",

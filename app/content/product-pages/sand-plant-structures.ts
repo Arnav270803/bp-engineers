@@ -66,7 +66,7 @@ export const sandPlantStructures: ProductPage = {
       "Sand mixing and reclamation plants, sand cooling and screening sections, conveyor transfer points and moulding lines: anywhere equipment needs a rigid base and operators need safe access.",
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "In-house fabrication and welding for heavy frames and machine bases",
     "Supplied painted or galvanized, ready for site assembly",
     "Structures, hoppers and conveyors from one supplier, built to fit together",

@@ -69,6 +69,14 @@ export const palletCars: ProductPage = {
         caption: "Wheel, close up",
         layout: "sheet",
       },
+      {
+        src: "/images/products/casting-equipment/pallet-cars-black-yellow.jpg",
+        width: 1083,
+        height: 800,
+        alt: "Black-and-yellow industrial pallet with wheels",
+        caption: "Pallet car in black and yellow, underside",
+        layout: "sheet",
+      },
     ],
   },
   overview: {
@@ -113,7 +121,7 @@ export const palletCars: ProductPage = {
     ],
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Choice of fabricated or cast iron construction, with SG iron or CI wheels, to suit your load and duty",
     "Heavy-duty bearings selected for sand casting conditions",
     "Built to your drawing, line layout or existing pallet",

@@ -86,7 +86,7 @@ export const conveyorBeltSystems: ProductPage = {
     ],
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Frames, rollers and hoppers made in-house, so one supplier covers the whole system",
     "Built to your layout, belt width and sand quantity",
     "Built for foundry conditions: sand, dust and long shifts",

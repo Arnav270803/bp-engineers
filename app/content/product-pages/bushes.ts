@@ -95,7 +95,7 @@ export const bushes: ProductPage = {
       "Moulding boxes and flasks for green sand and no-bake moulding lines; replacement bushes for existing boxes.",
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Alloy steel (20MnCr5 / AISI 8620) as used in our own moulding boxes",
     "Made to your drawing or sample",
   ],

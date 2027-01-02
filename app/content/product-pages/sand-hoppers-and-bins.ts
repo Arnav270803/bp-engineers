@@ -61,7 +61,7 @@ export const sandHoppersAndBins: ProductPage = {
       "Sand plants (storage before and after the mixer), moulding lines (feed bins over the moulding machines), core shops, and storage for new sand and additives, in green sand and no-bake foundries.",
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Wall angles and outlets designed around how foundry sand actually flows",
     "Made to fit your space, capacity and conveyor layout",
     "Hoppers, conveyors and support structures from one supplier",

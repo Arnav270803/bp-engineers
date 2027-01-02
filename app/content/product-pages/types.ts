@@ -53,6 +53,8 @@ export interface HeroImage {
   /** Under the figure while the picture is shown. */
   caption: string;
   layout: "fill" | "sheet";
+  /** A silent film shown on the sheet in place of the picture, whose `src` is then its first frame. It plays while its slide is shown. */
+  film?: string;
 }
 
 export interface ProductPage {
@@ -90,12 +92,6 @@ export interface ProductPage {
     title: Headline;
     /** Left out when the product is only made to order, which the title says. */
     items?: Array<{ name: string; text: string }>;
-    exploded?: {
-      caption: string;
-      dimension: string;
-      flatness: string;
-      legend: Array<{ label: string; text: string }>;
-    };
   };
   specs: {
     title: Headline;

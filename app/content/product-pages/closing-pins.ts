@@ -50,7 +50,7 @@ export const closingPins: ProductPage = {
     ],
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Made to your drawing or sample",
     "Precision-ground, hardened pins that hold the boxes in exact register, mould after mould",
   ],

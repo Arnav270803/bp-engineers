@@ -41,7 +41,14 @@ export const productPageText = keepTogether({
   figure: "Fig.",
   scroll: "Scroll to explore ↓",
   /** The slideshow of a product's pictures, for screen readers and its buttons. */
-  slides: { label: "pictures", previous: "Previous picture", next: "Next picture", of: "of" },
+  slides: {
+    label: "pictures",
+    previous: "Previous picture",
+    next: "Next picture",
+    of: "of",
+    play: "Play the film",
+    pause: "Pause the film",
+  },
   drawingNumber: "Drg. BP-",
   elevation: "Elevation",
   notToScale: "Not to scale",

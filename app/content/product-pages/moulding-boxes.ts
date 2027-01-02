@@ -29,6 +29,15 @@ export const mouldingBoxes: ProductPage = {
         layout: "sheet",
       },
       {
+        src: "/media/factory-film-poster.jpg",
+        width: 720,
+        height: 1280,
+        alt: "Film from the workshop: a moulding box is lifted by hoist onto a VMC, machined and welded",
+        caption: "Moulding boxes being machined and welded, on film",
+        layout: "sheet",
+        film: "/media/factory-film.mp4",
+      },
+      {
         src: "/images/products/casting-equipment/moulding-boxes-main.jpg",
         width: 1135,
         height: 800,
@@ -97,19 +106,6 @@ export const mouldingBoxes: ProductPage = {
       { name: "Cheek box", text: "Intermediate sections for multi-part moulds" },
       { name: "Custom box", text: "Made to your size, drawing or sample" },
     ],
-    exploded: {
-      caption: "Cope, cheek and drag, exploded",
-      dimension: "PIN CENTRE DISTANCE · 0.1 MM",
-      flatness: "0.1",
-      legend: [
-        { label: "Cope", text: "Top half of the mould" },
-        { label: "Cheek", text: "Intermediate sections for multi-part moulds" },
-        { label: "Drag", text: "Bottom half of the mould" },
-        { label: "Guide bush", text: "20MnCr5 / AISI 8620, case hardened to 58–60 HRC" },
-        { label: "Guide pin", text: "Pin centre distance held to 0.1 mm" },
-        { label: "Parting face", text: "Within 0.1 mm" },
-      ],
-    },
   },
   specs: {
     title: { lines: ["Built and machined to "], accent: "0.1 mm." },
@@ -150,7 +146,7 @@ export const mouldingBoxes: ProductPage = {
     ],
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Machined accuracy of 0.1 mm on centre distance and flatness",
     "Stress-relieved construction for dimensional stability",
     "Typical lead time of 45–60 days, depending on size and quantity",

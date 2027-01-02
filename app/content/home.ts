@@ -5,8 +5,6 @@
 // app/assets/home/ to change one.
 import conveyorRollers from "~/assets/home/conveyor-rollers.jpg";
 import conveyorSystems from "~/assets/home/conveyor-systems.jpg";
-import heroFilm from "~/assets/home/hero-film.mp4";
-import heroPoster from "~/assets/home/hero-film-poster.jpg";
 import guideImage from "~/assets/home/knowledge-moulding-boxes.jpg";
 import mouldingBoxes from "~/assets/home/moulding-boxes.jpg";
 import pouringLadles from "~/assets/home/pouring-ladles.jpg";
@@ -21,10 +19,10 @@ export const homeMeta = {
 };
 
 export const homeHero = {
-  /** The factory film: upright (9:16), silent, shown whole and on a loop. */
-  video: heroFilm,
+  /** The factory film: upright (9:16), silent, shown whole and on a loop. The moulding boxes page shows it too. */
+  video: "/media/factory-film.mp4",
   /** The film's first frame, shown until the film plays. */
-  poster: heroPoster,
+  poster: "/media/factory-film-poster.jpg",
   eyebrow: ["Foundry equipment", "made to endure."],
   since: ["1990—", "Today"],
   title: "Engineered",

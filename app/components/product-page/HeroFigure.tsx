@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { productPageText, type HeroImage, type ProductPage } from "~/content/product-pages";
 import { FigureCaption } from "./Chapter";
 import { ProductDrawing } from "./ProductDrawing";
@@ -50,9 +50,71 @@ function DrawingPlate({ page }: { page: ProductPage }) {
   );
 }
 
+/**
+ * A silent film on the dark sheet. It plays on a loop while its slide is
+ * shown, unless the visitor asks for less motion, and stops when the slide
+ * goes; the round button pauses and plays it. It loads only once it is asked
+ * to play, and shows its first frame until then.
+ */
+function Film({ image, film, active }: { image: HeroImage; film: string; active: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const text = productPageText.slides;
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (!active) {
+      element.pause();
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    element.muted = true;
+    element.play().catch(() => setPlaying(false));
+  }, [active]);
+
+  function toggle() {
+    const element = video.current;
+    if (!element) return;
+    if (element.paused) element.play().catch(() => setPlaying(false));
+    else element.pause();
+  }
+
+  return (
+    <Sheet>
+      <video
+        ref={video}
+        className="relative h-[88%] w-auto max-w-[88%] object-contain upto-900:h-[82%]"
+        src={film}
+        poster={image.src}
+        width={image.width}
+        height={image.height}
+        aria-label={image.alt}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? text.pause : text.play}
+        className="absolute bottom-6 left-7 flex size-9 cursor-pointer items-center justify-center rounded-full border border-[rgba(238,236,229,0.55)] bg-transparent text-editorial-on-dark hover:border-editorial-on-dark upto-900:bottom-5 upto-900:left-6 upto-900:size-8"
+      >
+        <svg width="8" height="9" viewBox="0 0 8 9" className="fill-current" aria-hidden="true">
+          {playing ? <path d="M0 0H2.5V9H0ZM5.5 0H8V9H5.5Z" /> : <path d="M0 0L8 4.5L0 9Z" />}
+        </svg>
+      </button>
+    </Sheet>
+  );
+}
+
 /** A picture filling the figure, or shown whole on its dark sheet. Pictures after the first load as they come near. */
-function Picture({ image, lazy }: { image: HeroImage; lazy: boolean }) {
+function Picture({ image, lazy, active }: { image: HeroImage; lazy: boolean; active: boolean }) {
   const loading = lazy ? "lazy" : undefined;
+  if (image.film !== undefined) return <Film image={image} film={image.film} active={active} />;
   if (image.layout === "fill") {
     return (
       <img
@@ -154,7 +216,7 @@ function Slideshow({ page, images }: { page: ProductPage; images: HeroImage[] })
               aria-label={slideLabel(index)}
               className={slideClasses}
             >
-              <Picture image={image} lazy={index > 0} />
+              <Picture image={image} lazy={index > 0} active={index === current} />
             </div>
           ))}
           <div

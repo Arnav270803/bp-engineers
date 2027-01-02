@@ -3,7 +3,6 @@ import { WhatsAppButton } from "~/components/layout/WhatsAppButton";
 import { productPageText, type ProductPage } from "~/content/product-pages";
 import { Chapter, bodyText, leadText } from "./Chapter";
 import { ChapterNav, type ChapterLink } from "./ChapterNav";
-import { ExplodedBoxFigure } from "./ExplodedBoxFigure";
 import { FaqList } from "./FaqList";
 import { PointList } from "./PointList";
 import { ProcessFigure } from "./ProcessFigure";
@@ -47,7 +46,6 @@ export function ProductArticle({ page }: { page: ProductPage }) {
   const names = productPageText.chapters;
   // Figure 01 is the large figure at the top; the others follow in order.
   const processFigure = "02";
-  const explodedFigure = overview.process ? "03" : "02";
 
   return (
     <div className="bg-editorial-surface font-editorial-serif text-editorial-ink">
@@ -76,7 +74,6 @@ export function ProductArticle({ page }: { page: ProductPage }) {
             </Chapter>
 
             <Chapter id="types" number={numberOf("types")} label={names.types} title={types.title}>
-              {types.exploded && <ExplodedBoxFigure figure={types.exploded} number={explodedFigure} />}
               {types.items && <TypeList items={types.items} />}
             </Chapter>
 

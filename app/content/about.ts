@@ -22,7 +22,7 @@ export const story = {
   label: "Our story",
   title: { lines: ["Foundry equipment specialists"], accent: "since 1990." } satisfies SectionTitle,
   opening: [
-    "B.P. Engineers was founded in 1990 with a single purpose — to manufacture reliable, durable foundry equipment for India's sand casting industry. From our facility in Mubarikpur, Punjab, we have spent over three decades perfecting the craft of fabricating the equipment that foundries depend on every day.",
+    "B.P. Engineers was founded in 1990 with a single purpose — to manufacture reliable, durable foundry equipment for India's sand casting industry. From our facility in Mubarikpur, Punjab, we have spent over 35 years perfecting the craft of fabricating the equipment that foundries depend on every day.",
     "What began as a small fabrication shop has grown into a trusted name across Punjab's foundry belt and beyond. Our customers are foundry owners, plant managers, and procurement teams who need equipment that performs in the most demanding industrial conditions — high heat, abrasive sand, constant mechanical stress.",
   ],
   pullquote:
@@ -37,7 +37,7 @@ export const story = {
 
 export const profile = {
   eyebrow: "Company profile · Est. 1990",
-  title: { lines: ["Built on three decades"], accent: "of trust." } satisfies SectionTitle,
+  title: { lines: ["Built on 35+ years"], accent: "of trust." } satisfies SectionTitle,
   points: [
     "Specialists in sand casting foundry equipment since 1990",
     "Full sand reclamation units - Knock-out machine,Sand coolers",

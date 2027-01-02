@@ -63,12 +63,14 @@ export interface ShareImage {
 
 /** The pictures of a product page, as `site.shareImage`; the first is the one it shares. */
 function productPageImages(page: ProductPage): ShareImage[] {
-  return (page.hero.images ?? []).map((photo) => ({
-    path: photo.src,
-    width: photo.width,
-    height: photo.height,
-    alt: photo.alt,
-  }));
+  return (page.hero.images ?? [])
+    .filter((photo) => photo.film === undefined)
+    .map((photo) => ({
+      path: photo.src,
+      width: photo.width,
+      height: photo.height,
+      alt: photo.alt,
+    }));
 }
 
 /** The picture a product page shares: its first picture, if it has one. */

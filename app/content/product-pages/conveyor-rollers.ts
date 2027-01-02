@@ -77,7 +77,7 @@ export const conveyorRollers: ProductPage = {
       "Carrying and return rollers for belt conveyors in sand plants and moulding lines, sprocket rollers for chain-driven roller conveyors, and replacement rollers for conveyors already in service, in foundries and other bulk-handling plants.",
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Machined bearing housings for true-running, low-maintenance rollers",
     "MS or GI tube to suit your load",
     "Made to your size, or matched to your existing rollers",

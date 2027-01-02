@@ -133,9 +133,10 @@
   /* The site's design. Sizes follow the window, as in the approved home page
      design at 1265px.
      The hero title follows the width of its column instead (cqi): "ENGINEERED"
-     is 6.09 times as wide as its size, so 16cqi fills the column. */
-  --text-landing-hero: clamp(40px, 16cqi, 200px);
-  --text-landing-hero-sub: clamp(26px, 5.06cqi, 64px);
+     is 6.09 times as wide as its size, so 12cqi fills three quarters of the
+     column, leaving the company's name above it the lead (2027-01-02). */
+  --text-landing-hero: clamp(34px, 12cqi, 150px);
+  --text-landing-hero-sub: clamp(22px, 3.8cqi, 48px);
   --text-landing-title: clamp(38px, 4.6vw, 66px);
   --text-landing-title-sm: clamp(32px, 3.5vw, 50px);
   --text-landing-subtitle: clamp(26px, 2.75vw, 38px);

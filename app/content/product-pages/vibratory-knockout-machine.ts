@@ -83,7 +83,7 @@ export const vibratoryKnockoutMachine: ProductPage = {
       "At the end of the moulding line in green sand foundries, between cooling and fettling, usually above a belt conveyor or hopper that carries the return sand back to the sand plant.",
   },
   reasons: [
-    "30+ years in foundry equipment manufacturing",
+    "35+ years in foundry equipment manufacturing",
     "Sized to the moulding boxes we know well, since we make them too",
     "Heavy fabricated frame built to take repeated shock",
     "Matched with our conveyors and hoppers for return sand",

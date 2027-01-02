@@ -6,15 +6,27 @@ import { site } from "~/content/site";
 import { cx } from "~/lib/cx";
 import { PillLink } from "./parts";
 
+const logoSizes = {
+  regular: { mark: "text-30", line: "mt-4.5 text-9" },
+  // Over the home page's hero, where the company's name leads (asked for by the owner on 2027-01-02).
+  large: { mark: "text-42 upto-600:text-36", line: "mt-6 text-13 upto-600:mt-5 upto-600:text-11" },
+};
+
 /** "B.P." over "ENGINEERS", as drawn in the site's design. */
-export function SiteLogo({ lineClass = "text-landing-on-dark" }: { lineClass?: string }) {
+export function SiteLogo({
+  lineClass = "text-landing-on-dark",
+  size = "regular",
+}: {
+  lineClass?: string;
+  size?: keyof typeof logoSizes;
+}) {
   return (
     <span className="flex flex-col items-start">
-      <span className="font-landing-sans text-30 leading-[1] font-bold tracking-[0]">
+      <span className={`font-landing-sans ${logoSizes[size].mark} leading-[1] font-bold tracking-[0]`}>
         {site.name.split(" ")[0]}
       </span>
       <span
-        className={`mt-4.5 font-landing-sans text-9 leading-[1] font-bold tracking-caps-wider uppercase ${lineClass}`}
+        className={`${logoSizes[size].line} font-landing-sans leading-[1] font-bold tracking-caps-wider uppercase ${lineClass}`}
       >
         {siteHeader.logoLine}
       </span>
@@ -117,16 +129,17 @@ function SiteMenu({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** The header laid over the dark top of every page: logo, products, the quote button and the menu. */
+/** The header laid over the dark top of every page: logo, products, the quote button and the menu. The logo is larger over the home page's hero. */
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const home = useLocation().pathname === "/";
   const close = useCallback(() => setOpen(false), []);
 
   return (
     <>
       <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-landing-gutter pt-7.5 text-landing-on-dark">
         <AppLink to="/" aria-label={siteHeader.homeLink}>
-          <SiteLogo />
+          <SiteLogo size={home ? "large" : "regular"} />
         </AppLink>
         <div className="flex items-center gap-7.5 upto-600:gap-3">
           <AppLink
