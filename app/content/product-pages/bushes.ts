@@ -21,6 +21,16 @@ export const bushes: ProductPage = {
     standfirst:
       "Precision-engineered moulding box bushes, supplied as a matched pair comprising one round bush and one oval bush.",
     caption: "Round and oval bushes",
+    images: [
+      {
+        src: "/images/products/casting-equipment/bushes.jpg",
+        width: 600,
+        height: 800,
+        alt: "Nine polished guide bushes with round and oval bores, on a dark B.P. Engineers sheet headed Precision Bushings",
+        caption: "Guide bushes, round and oval bores",
+        layout: "sheet",
+      },
+    ],
   },
   overview: {
     title: { lines: ["Worn or poorly made bushes cause mould mismatch and "], accent: "shifted castings." },

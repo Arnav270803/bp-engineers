@@ -22,6 +22,14 @@ export const matchplateMouldingPins: ProductPage = {
     caption: "Moulding pin, elevation",
     images: [
       {
+        src: "/images/products/casting-equipment/matchplate-moulding-pins-stand.jpg",
+        width: 600,
+        height: 800,
+        alt: "Twenty-four moulding pins in three rows, threaded at the top, standing in a welded steel stand",
+        caption: "Pins in three sizes, in a steel stand",
+        layout: "sheet",
+      },
+      {
         src: "/images/products/casting-equipment/matchplate-moulding-pins.jpg",
         width: 600,
         height: 800,
